@@ -5,6 +5,7 @@ import {
 import { educacao, experiencias, projetos, certificados } from "@/app/constants/sections"
 import { SiteHeader } from "@/components/site-header"
 import { Hero } from "@/components/sections/hero"
+import { Services } from "@/components/sections/services"
 import { BackgroundGlows } from "@/components/background-glows"
 import { Iframe } from "@/components/ui/iframe"
 import {
@@ -26,6 +27,7 @@ export default function Home() {
       <main className="relative mx-auto max-w-[1200px] px-5 md:px-12">
         <div className="flex w-full flex-col gap-8 py-4">
           <Hero />
+          <Services />
 
 
           <section id="experiencias" className="flex flex-col gap-4">
