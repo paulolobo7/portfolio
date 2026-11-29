@@ -71,3 +71,27 @@ export interface Certification {
     hours?: string
     description?: string
 }
+export interface SectionHeading {
+  eyebrow: string
+  title: string
+  /** Trecho final do título, em violeta */
+  highlight: string
+  subtitle?: string
+}
+
+export interface Tool {
+  name: string
+  /** Logo oficial; sem ele, mostra o monograma */
+  icon?: IconType
+  mark: string
+}
+
+export interface ServiceArea {
+  id: string
+  label: string
+  icon: IconType
+  description: string
+  /** Onde a frente foi usada na prática */
+  usedAt: string
+  tools: Tool[]
+}

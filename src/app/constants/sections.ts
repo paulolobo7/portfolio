@@ -1,4 +1,10 @@
-import type { Stat, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
+import type { SectionHeading, ServiceArea, Stat, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
+
+import { LuCode, LuServer, LuSmartphone, LuLayers, LuNetwork, LuCpu, LuPlug } from "react-icons/lu"
+import {
+    SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiHtml5, SiCss, SiJavascript, SiFigma,
+    SiNodedotjs, SiFastify, SiPostgresql, SiPython, SiGit, SiGithub, SiDocker,
+} from "react-icons/si"
 
 export const profile: Profile = {
     name: "Paulo Lobo",
@@ -115,4 +121,75 @@ export const stats: Stat[] = [
     { value: String(experiencias.length), label: experiencias.length === 1 ? "Estágio" : "Estágios" },
     { value: String(certificados.length), label: "Certificados" },
     { value: `${totalHoras}h`, label: "Em formação", highlight: true },
+]
+
+// Cabeçalhos das seções: título em branco + trecho destacado em violeta
+export const sectionHeadings: Record<string, SectionHeading> = {
+    servicos: {
+        eyebrow: "O que eu faço",
+        title: "Do banco de dados",
+        highlight: "ao pixel",
+        subtitle: "Escolha uma frente para ver o que eu entrego nela e com o que eu trabalho.",
+    },
+}
+
+// Frentes de trabalho da seção "O que eu faço"
+export const servicos: ServiceArea[] = [
+    {
+        id: "front",
+        label: "Front-end",
+        icon: LuCode,
+        description: "Interfaces responsivas e acessíveis, montadas componente a componente e testadas no celular antes de ir para o ar.",
+        usedAt: "Rádio 92 · Routines · Incode Tech School",
+        tools: [
+            { name: "React.js", icon: SiReact, mark: "Re" },
+            { name: "Next.js", icon: SiNextdotjs, mark: "N" },
+            { name: "TypeScript", icon: SiTypescript, mark: "TS" },
+            { name: "Tailwind CSS", icon: SiTailwindcss, mark: "Tw" },
+            { name: "HTML5", icon: SiHtml5, mark: "H5" },
+            { name: "CSS3", icon: SiCss, mark: "C3" },
+            { name: "JavaScript", icon: SiJavascript, mark: "JS" },
+            { name: "Figma", icon: SiFigma, mark: "Fi" },
+        ],
+    },
+    {
+        id: "back",
+        label: "Back-end",
+        icon: LuServer,
+        description: "APIs e regras de negócio em Node.js, com o banco modelado antes da primeira tela ser desenhada.",
+        usedAt: "Rádio 92 · projetos próprios",
+        tools: [
+            { name: "Node.js", icon: SiNodedotjs, mark: "No" },
+            { name: "Fastify", icon: SiFastify, mark: "Fy" },
+            { name: "PostgreSQL", icon: SiPostgresql, mark: "Pg" },
+            { name: "APIs REST", icon: LuPlug, mark: "API" },
+            { name: "Python", icon: SiPython, mark: "Py" },
+        ],
+    },
+    {
+        id: "mobile",
+        label: "Mobile",
+        icon: LuSmartphone,
+        description: "Aplicações para celular em React Native, reaproveitando a lógica e os componentes que já existem na base web.",
+        usedAt: "Rádio 92",
+        tools: [
+            { name: "React Native", icon: SiReact, mark: "RN" },
+            { name: "TypeScript", icon: SiTypescript, mark: "TS" },
+            { name: "APIs REST", icon: LuPlug, mark: "API" },
+        ],
+    },
+    {
+        id: "infra",
+        label: "Ferramentas e infra",
+        icon: LuLayers,
+        description: "Versionamento no dia a dia, ambiente containerizado para rodar igual em qualquer máquina, e a base de redes e hardware de onde eu vim.",
+        usedAt: "IEMA · Rádio 92",
+        tools: [
+            { name: "Git", icon: SiGit, mark: "Git" },
+            { name: "GitHub", icon: SiGithub, mark: "GH" },
+            { name: "Docker", icon: SiDocker, mark: "Dk" },
+            { name: "Redes", icon: LuNetwork, mark: "Net" },
+            { name: "Hardware", icon: LuCpu, mark: "Hw" },
+        ],
+    },
 ]
