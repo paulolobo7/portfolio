@@ -6,6 +6,7 @@ import { About } from "@/components/sections/about"
 import { Experience } from "@/components/sections/experience"
 import { Projects } from "@/components/sections/projects"
 import { Certificates } from "@/components/sections/certificates"
+import { Contact } from "@/components/sections/contact"
 
 export default function Home() {
   return (
@@ -14,14 +15,13 @@ export default function Home() {
       <SiteHeader />
 
       <main className="relative mx-auto max-w-[1200px] px-5 md:px-12">
-        <div className="flex w-full flex-col gap-8 py-4">
-          <Hero />
-          <Services />
-          <About />
-          <Experience />
-          <Projects />
-          <Certificates />
-        </div>
+        <Hero />
+        <Services />
+        <About />
+        <Experience />
+        <Projects />
+        <Certificates />
+        <Contact />
       </main>
     </div>
   )
