@@ -49,10 +49,21 @@ export interface Projects {
     title: string
     description: string
     skills: string[]
+    /** Selo acima do título, ex.: "No ar" */
+    status?: string
     link?: string
     github?: string
+    /** Endereço aberto no modal de visualização */
     iframeUrl?: string
     img?: string
+    imgAlt?: string
+}
+
+export interface CallToAction {
+    title: string
+    text: string
+    href: string
+    label: string
 }
 
 export interface SocialMedia {
