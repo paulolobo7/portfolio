@@ -4,9 +4,11 @@ Meu portfólio pessoal desenvolvido com Next.js, apresentando minha trajetória,
 
 ## ✨ Funcionalidades
 
+- **Página contínua** — abertura, "O que faço", sobre, trajetória, projetos, certificados e contato
 - **Visualização de projetos embutida** — abre o site do projeto em um modal com iframe
-- **Layout responsivo** — sidebar + conteúdo no desktop, empilhado no mobile
-- **Navegação por âncoras** — botões no sidebar rolam suavemente até cada seção
+- **Carrosséis acessíveis** — setas, pontos, teclado e gesto de arrastar
+- **Layout responsivo** — header fixo com menu no celular
+- **Dados em arrays** — todo o conteúdo fica em `src/app/constants` e é mapeado nos componentes
 
 ## 🚀 Tecnologias
 
@@ -42,16 +44,18 @@ Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 ```
 src/
 ├── app/
-│   ├── constants/        # Dados do portfólio (perfil, projetos, experiências...)
+│   ├── constants/        # Dados do portfólio em arrays/objetos (perfil, projetos, experiências...)
 │   ├── providers/        # ThemeProvider
-│   ├── globals.css       # Estilos globais e classes utilitárias
-│   ├── layout.tsx        # Layout raiz com metadados
-│   └── page.tsx          # Página principal
+│   ├── globals.css       # Estilos globais e classes de componente (botões, tags...)
+│   ├── layout.tsx        # Layout raiz com fontes e metadados
+│   └── page.tsx          # Página principal: monta as seções em ordem
 └── components/
-    ├── ui/               # Componentes base (shadcn/ui)
-    ├── profile.tsx       # Sidebar com foto, nome e navegação
-    ├── mode-toggle.tsx   # Botão de alternância de tema
-    └── icon.tsx          # Componente de ícone
+    ├── sections/         # Uma seção da página por arquivo (hero, services, about...)
+    ├── ui/               # Componentes base (dialog, iframe, skeleton)
+    ├── carousel.tsx      # Carrossel usado em projetos e certificados
+    ├── section-header.tsx# Título de seção em duas cores
+    ├── site-header.tsx   # Header fixo com navegação
+    └── tag-list.tsx      # Lista de tags de skill
 ```
 
 ## 📬 Contato
