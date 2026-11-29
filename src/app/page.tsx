@@ -1,12 +1,13 @@
 import {
-  Card, CardContent, CardHeader,
+  Card, CardHeader,
   CardTitle, CardFooter
 } from "@/components/ui/card"
-import { educacao, experiencias, projetos, certificados } from "@/app/constants/sections"
+import { projetos, certificados } from "@/app/constants/sections"
 import { SiteHeader } from "@/components/site-header"
 import { Hero } from "@/components/sections/hero"
 import { Services } from "@/components/sections/services"
 import { About } from "@/components/sections/about"
+import { Experience } from "@/components/sections/experience"
 import { BackgroundGlows } from "@/components/background-glows"
 import { Iframe } from "@/components/ui/iframe"
 import {
@@ -30,41 +31,9 @@ export default function Home() {
           <Hero />
           <Services />
           <About />
+          <Experience />
 
 
-          <section id="experiencias" className="flex flex-col gap-4">
-            <h2 className="custom_title sticky top-0">
-              Experiências
-            </h2>
-
-            {experiencias.map((exp) => (
-              <Card key={exp.id} className="border-zinc-800 bg-zinc-900/50 backdrop-blur-md">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg font-semibold text-zinc-100">{exp.cargo}</CardTitle>
-                  <div className="flex flex-wrap items-center justify-between gap-1 text-sm">
-                    <span className="font-medium text-zinc-300">{exp.empresa}</span>
-                    <span className="text-xs text-zinc-500">{exp.date}</span>
-                  </div>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-3">
-                  <p className="text-sm text-zinc-400 leading-relaxed">{exp.description}</p>
-
-                  {exp.skills && (
-                    <div className="mt-1 flex flex-wrap gap-1.5">
-                      {exp.skills.map((skill, index) => (
-                        <span
-                          key={index}
-                          className="rounded-md border border-zinc-800 bg-zinc-800/70 px-2.5 py-0.5 text-xs font-medium text-zinc-300"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
-          </section>
 
           {/* Seção de Projetos */}
           <section id="projetos" className="flex flex-col gap-4">
@@ -185,28 +154,6 @@ export default function Home() {
             <CertificatesCarousel items={certificados} />
           </section>
 
-          <section id="educacao" className="flex flex-col gap-4">
-            <h2 className="custom_title sticky top-0">
-              Educação
-            </h2>
-
-            {educacao.map((edu) => (
-              <Card key={edu.id} className="border-zinc-800 bg-zinc-900/50 backdrop-blur-md">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg font-semibold text-zinc-100">{edu.curso}</CardTitle>
-                  <div className="flex flex-wrap items-center justify-between gap-1 text-sm">
-                    <span className="font-medium text-zinc-300">{edu.institution}</span>
-                    <span className="text-xs text-zinc-500">{edu.date}</span>
-                  </div>
-                </CardHeader>
-                {edu.description && (
-                  <CardContent>
-                    <p className="text-sm text-zinc-400 leading-relaxed">{edu.description}</p>
-                  </CardContent>
-                )}
-              </Card>
-            ))}
-          </section>
         </div>
       </main>
     </div>
