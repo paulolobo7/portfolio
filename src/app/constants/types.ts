@@ -9,9 +9,22 @@ export interface NavLink {
 
 export interface Profile {
   name: string
+  /** Palavra destacada em violeta na saudação ("Olá, eu sou o Paulo") */
+  firstName: string
   role: string
-  description: string
+  bio: string
   photo: string
+  photoAlt: string
+  location: string
+  /** Link do currículo. Sem ele, o botão "Baixar CV" não aparece. */
+  cvUrl?: string
+}
+
+export interface Stat {
+  value: string
+  label: string
+  /** Usa o azul em vez do violeta (no máximo uma por linha) */
+  highlight?: boolean
 }
 
 export interface Education {

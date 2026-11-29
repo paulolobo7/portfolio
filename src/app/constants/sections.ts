@@ -1,10 +1,14 @@
-import type { Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
+import type { Stat, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
 
 export const profile: Profile = {
     name: "Paulo Lobo",
-    role: "Desenvolvedor Fullstack Júnior",
-    description: "Desenvolvedor Fullstack Júnior com foco em TypeScript e React no front-end e Node.js no back-end, dedicado à criação de aplicações escaláveis, responsivas e acessíveis. Possuo experiência na construção de interfaces modernas e performáticas, sempre seguindo boas práticas de desenvolvimento e padrões de engenharia de software. Atualmente, sou graduando em Sistemas de Informação pelo Centro Universitário do Maranhão (Ceuma) e busco constantemente aprimorar minhas habilidades, com forte interesse em desenvolvimento de software e na evolução contínua como profissional.",
+    firstName: "Paulo",
+    role: "Desenvolvedor Fullstack Júnior & estudante de ADS",
+    bio: "Construo aplicações web escaláveis, responsivas e acessíveis — TypeScript e React no front-end, Node.js no back-end. Vim do suporte técnico, passei por uma redação de rádio e hoje escrevo software.",
     photo: "/paulolobo.png",
+    photoAlt: "Paulo Lobo, de frente, em foto de perfil",
+    location: "São Luís, Maranhão",
+    // cvUrl: "/curriculo-paulo-lobo.pdf",
 }
 
 export const educacao: Education[] = [
@@ -104,6 +108,11 @@ export const certificados: Certification[] = [
     }
 ]
 
+// Métricas da abertura — calculadas a partir dos arrays acima, para nunca ficarem desatualizadas
+const totalHoras = certificados.reduce((soma, cert) => soma + (parseInt(cert.hours ?? "", 10) || 0), 0)
 
-
-
+export const stats: Stat[] = [
+    { value: String(experiencias.length), label: experiencias.length === 1 ? "Estágio" : "Estágios" },
+    { value: String(certificados.length), label: "Certificados" },
+    { value: `${totalHoras}h`, label: "Em formação", highlight: true },
+]
