@@ -1,4 +1,4 @@
-import type { Profile, MenuItem, Education, Experience, Projects, Certification } from "./types"
+import type { Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
 
 export const profile: Profile = {
     name: "Paulo Lobo",
@@ -60,14 +60,16 @@ export const projetos: Projects[] = [
     }
 ]
 
-// Menu items - itens que aparecem no sidebar
-export const menuItems: MenuItem[] = [
-    { id: "resumo", label: "Resumo" },
-    { id: "experiencias", label: "Experiências" },
-    { id: "projetos", label: "Projetos" },
-    { id: "certificados", label: "Certificados" },
-    { id: "educacao", label: "Educação" }
+// Links do header — cada href aponta para o id de uma seção da página
+export const navLinks: NavLink[] = [
+    { href: "#servicos", label: "O que faço", mobileShortcut: true },
+    { href: "#sobre", label: "Sobre mim" },
+    { href: "#experiencia", label: "Experiência", mobileShortcut: true },
+    { href: "#projetos", label: "Projetos", mobileShortcut: true },
+    { href: "#certificados", label: "Certificados" },
 ]
+
+export const contactCta: NavLink = { href: "#contato", label: "Vamos conversar" }
 
 export const certificados: Certification[] = [
     {

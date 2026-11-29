@@ -1,8 +1,10 @@
 import { IconType } from "react-icons"
 
-export interface MenuItem {
-  id: string
+export interface NavLink {
+  href: string
   label: string
+  /** Aparece também na fileira de atalhos do celular */
+  mobileShortcut?: boolean
 }
 
 export interface Profile {
