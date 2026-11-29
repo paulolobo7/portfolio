@@ -1,6 +1,6 @@
-import type { SectionHeading, ServiceArea, Stat, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
+import type { About, SectionHeading, ServiceArea, Stat, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
 
-import { LuCode, LuServer, LuSmartphone, LuLayers, LuNetwork, LuCpu, LuPlug } from "react-icons/lu"
+import { LuCode, LuServer, LuSmartphone, LuLayers, LuNetwork, LuCpu, LuPlug, LuCodeXml, LuMonitor } from "react-icons/lu"
 import {
     SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiHtml5, SiCss, SiJavascript, SiFigma,
     SiNodedotjs, SiFastify, SiPostgresql, SiPython, SiGit, SiGithub, SiDocker,
@@ -125,6 +125,11 @@ export const stats: Stat[] = [
 
 // Cabeçalhos das seções: título em branco + trecho destacado em violeta
 export const sectionHeadings: Record<string, SectionHeading> = {
+    sobre: {
+        eyebrow: "Sobre mim",
+        title: "Comecei consertando",
+        highlight: "computadores",
+    },
     servicos: {
         eyebrow: "O que eu faço",
         title: "Do banco de dados",
@@ -193,3 +198,25 @@ export const servicos: ServiceArea[] = [
         ],
     },
 ]
+
+// Seção "Sobre mim"
+export const sobre: About = {
+    paragraphs: [
+        "Entrei na tecnologia pelo suporte técnico, no IEMA, resolvendo problemas de máquina, sistema e rede — e aprendendo a conversar com quem está do outro lado do balcão.",
+        "Hoje sou graduando em Análise e Desenvolvimento de Sistemas no CEUMA e escrevo software: já entreguei interfaces em React e serviços em Node.js para a Rádio 92, e mantenho projetos próprios no ar.",
+    ],
+    photos: [
+        { src: "/paulolobo.png", alt: "Paulo Lobo, de frente, em foto de perfil", badge: "Quem sou" },
+        { src: "/routines.png", alt: "Tela do Routines com a lista de rotinas diárias e o cronômetro Pomodoro", badge: "O que construo", highlight: true },
+    ],
+    badge: {
+        value: `${experiencias.length} ${experiencias.length === 1 ? "estágio" : "estágios"}`,
+        label: "na área, desde 2025",
+    },
+    skillGroups: [
+        { title: "Front-end", icon: LuCodeXml, items: "React.js, Next.js, TypeScript, Tailwind CSS" },
+        { title: "Back-end", icon: LuServer, items: "Node.js, Fastify, PostgreSQL", highlight: true },
+        { title: "Ferramentas", icon: LuLayers, items: "Git, GitHub, Docker, Figma" },
+        { title: "Infra e suporte", icon: LuMonitor, items: "Redes, hardware, atendimento ao usuário", highlight: true },
+    ],
+}
