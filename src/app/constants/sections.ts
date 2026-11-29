@@ -101,34 +101,37 @@ export const contactCta: NavLink = { href: "#contato", label: "Vamos conversar" 
 export const certificados: Certification[] = [
     {
         id: 1,
-        name: "Incode Tech School - Módulo Formação",
-        institution: "Incode Tech School",
+        name: "Incode Tech School",
+        institution: "Módulo Formação",
         date: "07/2026",
         hours: "48h",
         img: "/certifications/incode.png",
         link: "/certifications/incode.png",
-        description: "Módulo de formação com carga horária de 48 horas envolvendo Python, Git, GitHub, Figma, HTML5, CSS3 e JavaScript."
+        description: "Formação prática de base para desenvolvimento web, do controle de versão à interface.",
+        topics: ["Python", "Git", "GitHub", "Figma", "HTML5", "CSS3", "JavaScript"],
     },
     {
         id: 2,
         name: "Bootcamp StackUp",
-        institution: "CEUMA • Oxygeni Hub • TechX",
+        institution: "CEUMA · Oxygeni Hub · TechX",
         date: "2026",
         hours: "20h",
         img: "/certifications/bootcamp-01.png",
         link: "/certifications/bootcamp-01.png",
-        description: "Imersão prática com foco em desenvolvimento Front-end e Back-end, além da realização de um projeto final."
+        description: "Imersão prática em front-end e back-end, com projeto final.",
+        topics: ["Front-end", "Back-end", "Projeto final"],
     },
     {
         id: 3,
-        name: "Aula Magna - Trilhas 2026",
-        institution: "SECTI • FAPEMA • Inova Maranhão",
+        name: "Aula Magna — Trilhas 2026",
+        institution: "SECTI · FAPEMA · Inova Maranhão",
         date: "09/2026",
         hours: "4h",
         img: "/certifications/trilhas-01.png",
         link: "/certifications/trilhas-01.png",
-        description: "Participação na Aula Magna do Programa Trilhas 2026 promovido pela Secretaria de Estado da Ciência, Tecnologia e Inovação."
-    }
+        description: "Programa Trilhas 2026, da Secretaria de Ciência, Tecnologia e Inovação.",
+        topics: ["SECTI", "FAPEMA", "Inova Maranhão"],
+    },
 ]
 
 // Métricas da abertura — calculadas a partir dos arrays acima, para nunca ficarem desatualizadas
@@ -158,6 +161,12 @@ export const sectionHeadings: Record<string, SectionHeading> = {
         title: "O que eu",
         highlight: "construí",
         subtitle: "Código aberto e no ar — dá para abrir e usar agora.",
+    },
+    certificados: {
+        eyebrow: "Certificados",
+        title: `${totalHoras} horas`,
+        highlight: "de formação",
+        subtitle: "O que estudei fora da graduação, com certificado.",
     },
     servicos: {
         eyebrow: "O que eu faço",
