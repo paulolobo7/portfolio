@@ -2,8 +2,10 @@ import {
   Card, CardContent, CardHeader,
   CardTitle, CardFooter
 } from "@/components/ui/card"
-import { profile, educacao, experiencias, projetos, certificados } from "@/app/constants/sections"
-import { Profile } from "@/components/profile"
+import { educacao, experiencias, projetos, certificados } from "@/app/constants/sections"
+import { SiteHeader } from "@/components/site-header"
+import { Hero } from "@/components/sections/hero"
+import { BackgroundGlows } from "@/components/background-glows"
 import { Iframe } from "@/components/ui/iframe"
 import {
   Dialog, DialogContent, DialogTrigger, DialogClose,
@@ -17,26 +19,14 @@ import Image from "next/image"
 
 export default function Home() {
   return (
-    <div className="custom_container flex min-h-dvh flex-col items-center justify-center gap-8 md:h-dvh md:flex-row md:items-start md:justify-start md:gap-0 md:p-0">
+    <div className="relative">
+      <BackgroundGlows />
+      <SiteHeader />
 
-      {/* SIDEBAR */}
-      <aside className="w-full md:h-dvh md:w-auto">
-        <Card className="h-full w-full max-w-md flex flex-col justify-between gap-2 overflow-y-auto border-zinc-800 bg-zinc-900/50 backdrop-blur-md md:rounded-none md:border-y-0 md:border-l-0 md:border-r">
-          <Profile />
-        </Card>
-      </aside>
+      <main className="relative mx-auto max-w-[1200px] px-5 md:px-12">
+        <div className="flex w-full flex-col gap-8 py-4">
+          <Hero />
 
-      {/* CONTEÚDO PRINCIPAL */}
-      <main className="md:custom_container flex w-full flex-col md:h-dvh md:overflow-y-auto md:py-0 scroll-smooth">
-        <div className="relative flex w-full max-w-screen-sm flex-col gap-8 self-end py-4">
-          <section id="resumo" className="flex flex-col gap-4">
-            <h2 className="custom_title sticky top-0">
-              Resumo
-            </h2>
-            <p className="text-sm text-zinc-400 leading-relaxed px-1">
-              {profile.description}
-            </p>
-          </section>
 
           <section id="experiencias" className="flex flex-col gap-4">
             <h2 className="custom_title sticky top-0">

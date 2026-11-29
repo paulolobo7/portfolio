@@ -1,5 +1,4 @@
 import type { Config } from "tailwindcss"
-import plugin from "tailwindcss/plugin"
 
 /**
  * Tokens do design system "Paulo Lobo" (tema escuro, violeta + azul).
@@ -105,18 +104,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [
-    plugin(({ addComponents, theme }) => {
-      addComponents({
-        ".custom_container": {
-          padding: theme("spacing.8"),
-          width: theme("width.full"),
-          maxWidth: theme("screens.xl"),
-          margin: theme("margin.auto"),
-        },
-      })
-    }),
-  ],
+  plugins: [],
 }
 
 export default config
