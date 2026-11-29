@@ -17,45 +17,52 @@ export const profile: Profile = {
     // cvUrl: "/curriculo-paulo-lobo.pdf",
 }
 
+// Formação — da mais recente para a mais antiga
 export const educacao: Education[] = [
     {
-        id: 1, 
-        institution: "IEMA-Gonçalves Dias", 
-        curso: "Técnico em Redes de Computadores", 
-        date: "2023 - 2025", 
-        description: "Curso técnico focado em redes, segurança e infraestrutura de TI."
+        id: 2,
+        institution: "CEUMA",
+        curso: "Análise e Desenvolvimento de Sistemas",
+        date: "2026 — 2028",
+        description: "Graduação em andamento, com foco em desenvolvimento e engenharia de software.",
     },
-    
     {
-        id: 2, 
-        institution: "Centro Universitário do Maranhão (CEUMA)", 
-        curso: "Análise e Desenvolvimento de Sistemas", 
-        date: "2026-2028", 
-        description: "Graduação em andamento, com foco em desenvolvimento e engenharia de software."
+        id: 1,
+        institution: "IEMA — Gonçalves Dias",
+        curso: "Técnico em Redes de Computadores",
+        date: "2023 — 2025",
+        description: "Curso técnico focado em redes, segurança e infraestrutura de TI.",
     },
 ]
 
+// Experiências — da mais recente para a mais antiga
 export const experiencias: Experience[] = [
     {
         id: 1,
-        empresa: "Radio 92",
-        cargo: "Estagiário - Desenvolvedor Fullstack",
-        date: "04/2026 - 07/2026",
-        description: "Atuei como estagiário de desenvolvimento fullstack na Rádio 92, onde fui responsável por criar e manter aplicações web que atendem às necessidades da empresa. Minha função envolvia o desenvolvimento de interfaces responsivas e intuitivas utilizando React.js, bem como a implementação de funcionalidades no backend com Node.js. Essa experiência foi fundamental para meu crescimento profissional, permitindo-me aplicar meus conhecimentos em um ambiente real de trabalho, colaborar com uma equipe multidisciplinar e contribuir para projetos que impactam diretamente a audiência da rádio.",
-        skills: ["Desenvolvimento Fullstack", "React.js", "TypeScript", "Node.js", "React Native", "PostgreSQL", "Docker", "Fastify"]
+        empresa: "Rádio 92",
+        cargo: "Estagiário — Desenvolvedor Fullstack",
+        date: "04/2026 — 07/2026",
+        description: "Criei e mantive as aplicações web da emissora: interfaces responsivas em React.js e funcionalidades de back-end em Node.js. Trabalhei com uma equipe multidisciplinar em produtos que chegam direto à audiência da rádio.",
+        skills: ["React.js", "TypeScript", "Node.js", "React Native", "Fastify", "PostgreSQL", "Docker"],
     },
-    
-    
     {
         id: 2,
-        empresa: "IEMA-DIRETORIA", 
-        cargo: "Estagiário - Suporte Técnico", 
-        date: "08/2025 - 12/2025", 
-        description: "Durante meu estágio no IEMA – Diretoria, iniciei minha trajetória na área de tecnologia atuando com suporte técnico, lidando com demandas reais em um ambiente profissional e colaborativo. Essa experiência foi essencial para o meu crescimento, permitindo-me desenvolver habilidades na resolução de problemas relacionados a computadores, sistemas e rede, além de aprimorar minha comunicação no atendimento aos usuários. Também tive a oportunidade de atuar no suporte em eventos de grande porte, garantindo o funcionamento adequado dos equipamentos e sistemas. Trabalhar nesse contexto contribuiu para fortalecer minha responsabilidade, organização e capacidade de lidar com diferentes situações do dia a dia, consolidando minha base para atuação na área.", 
-        skills: ["Suporte Técnico", "Manutenção de Hardware", "Gestão de Redes", "Atendimento ao Cliente"]
-    }
-    
+        empresa: "IEMA — Diretoria",
+        cargo: "Estagiário — Suporte Técnico",
+        date: "08/2025 — 12/2025",
+        description: "Minha entrada na área. Atendi demandas reais de computadores, sistemas e rede, aprendi a comunicar solução para quem não é técnico e dei suporte em eventos de grande porte, garantindo equipamentos e sistemas no ar.",
+        skills: ["Suporte técnico", "Gestão de redes", "Manutenção de hardware"],
+    },
 ]
+
+/**
+ * Skills que são ferramentas ou infraestrutura aparecem em azul; linguagens,
+ * bibliotecas e frameworks em violeta. A divisão vale para a página toda.
+ */
+export const toolSkills = new Set([
+    "Fastify", "PostgreSQL", "Docker", "Next.js", "Tailwind CSS", "Git",
+    "Gestão de redes", "Manutenção de hardware", "Figma", "CSS3",
+])
 
 export const projetos: Projects[] = [
     {
@@ -129,6 +136,12 @@ export const sectionHeadings: Record<string, SectionHeading> = {
         eyebrow: "Sobre mim",
         title: "Comecei consertando",
         highlight: "computadores",
+    },
+    experiencia: {
+        eyebrow: "Trajetória",
+        title: "Experiência",
+        highlight: "e formação",
+        subtitle: "Do primeiro estágio em suporte técnico à graduação em andamento.",
     },
     servicos: {
         eyebrow: "O que eu faço",
