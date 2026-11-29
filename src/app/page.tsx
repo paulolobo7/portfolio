@@ -2,8 +2,9 @@ import {
   Card, CardContent, CardHeader,
   CardTitle, CardFooter
 } from "@/components/ui/card"
-import { profile, educacao, experiencias, projetos, certificados } from "@/app/constants/sections"
+import { educacao, experiencias, projetos, certificados } from "@/app/constants/sections"
 import { SiteHeader } from "@/components/site-header"
+import { Hero } from "@/components/sections/hero"
 import { BackgroundGlows } from "@/components/background-glows"
 import { Iframe } from "@/components/ui/iframe"
 import {
@@ -24,14 +25,8 @@ export default function Home() {
 
       <main className="relative mx-auto max-w-[1200px] px-5 md:px-12">
         <div className="flex w-full flex-col gap-8 py-4">
-          <section id="resumo" className="flex flex-col gap-4">
-            <h2 className="custom_title sticky top-0">
-              Resumo
-            </h2>
-            <p className="text-sm text-zinc-400 leading-relaxed px-1">
-              {profile.description}
-            </p>
-          </section>
+          <Hero />
+
 
           <section id="experiencias" className="flex flex-col gap-4">
             <h2 className="custom_title sticky top-0">
