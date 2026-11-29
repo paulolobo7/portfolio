@@ -95,3 +95,25 @@ export interface ServiceArea {
   usedAt: string
   tools: Tool[]
 }
+
+export interface AboutPhoto {
+  src: string
+  alt: string
+  badge: string
+  /** Destaque azul em vez do gradiente */
+  highlight?: boolean
+}
+
+export interface AboutSkillGroup {
+  title: string
+  icon: IconType
+  items: string
+  highlight?: boolean
+}
+
+export interface About {
+  paragraphs: string[]
+  photos: AboutPhoto[]
+  badge: { value: string; label: string }
+  skillGroups: AboutSkillGroup[]
+}
