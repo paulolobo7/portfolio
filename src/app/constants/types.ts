@@ -81,6 +81,8 @@ export interface Certification {
     img?: string
     hours?: string
     description?: string
+    /** Assuntos do certificado, mostrados como tags */
+    topics?: string[]
 }
 export interface SectionHeading {
   eyebrow: string
