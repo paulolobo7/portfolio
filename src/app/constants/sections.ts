@@ -1,4 +1,4 @@
-import type { About, SectionHeading, ServiceArea, Stat, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
+import type { CallToAction, About, SectionHeading, ServiceArea, Stat, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
 
 import { LuCode, LuServer, LuSmartphone, LuLayers, LuNetwork, LuCpu, LuPlug, LuCodeXml, LuMonitor } from "react-icons/lu"
 import {
@@ -68,14 +68,24 @@ export const projetos: Projects[] = [
     {
         id: 1,
         title: "Routines",
+        status: "No ar",
+        description: "Ferramenta para criar, organizar e acompanhar rotinas diárias de forma simples, com o método Pomodoro para sustentar a produtividade ao longo do dia.",
+        skills: ["TypeScript", "React.js", "Next.js", "Tailwind CSS"],
         iframeUrl: "https://routines-six.vercel.app/",
-        description: "Routines é uma ferramenta para criar, organizar e acompanhar suas rotinas diárias de forma simples e eficiente, com o auxílio do método Pomodoro para otimizar a produtividade.",
-        skills: ["Typescript", "React.js", "Next.js", "Tailwind CSS"],
         link: "https://routines-six.vercel.app",
         github: "https://github.com/paulolobo7/routines",
-        img: "/routines.png"
-    }
+        img: "/routines.png",
+        imgAlt: "Tela do Routines com a lista de rotinas diárias ao lado do cronômetro Pomodoro",
+    },
 ]
+
+// Último slide do carrossel de projetos
+export const projetosCta: CallToAction = {
+    title: "Novos projetos entram aqui",
+    text: "Os outros repositórios estão no GitHub, e cada projeto que for ao ar ganha um slide neste carrossel.",
+    href: "https://github.com/paulolobo7",
+    label: "Ver o GitHub",
+}
 
 // Links do header — cada href aponta para o id de uma seção da página
 export const navLinks: NavLink[] = [
@@ -142,6 +152,12 @@ export const sectionHeadings: Record<string, SectionHeading> = {
         title: "Experiência",
         highlight: "e formação",
         subtitle: "Do primeiro estágio em suporte técnico à graduação em andamento.",
+    },
+    projetos: {
+        eyebrow: "Projetos",
+        title: "O que eu",
+        highlight: "construí",
+        subtitle: "Código aberto e no ar — dá para abrir e usar agora.",
     },
     servicos: {
         eyebrow: "O que eu faço",
