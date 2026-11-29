@@ -1,4 +1,4 @@
-import type { CallToAction, About, SectionHeading, ServiceArea, Stat, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
+import type { Contact, CallToAction, About, SectionHeading, ServiceArea, Stat, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
 
 import { LuCode, LuServer, LuSmartphone, LuLayers, LuNetwork, LuCpu, LuPlug, LuCodeXml, LuMonitor } from "react-icons/lu"
 import {
@@ -257,4 +257,11 @@ export const sobre: About = {
         { title: "Ferramentas", icon: LuLayers, items: "Git, GitHub, Docker, Figma" },
         { title: "Infra e suporte", icon: LuMonitor, items: "Redes, hardware, atendimento ao usuário", highlight: true },
     ],
+}
+
+// Chamada final para contato. Os links (GitHub, LinkedIn, WhatsApp) vêm de social-media.ts
+export const contato: Contact = {
+    title: ["Procurando um dev", "júnior", "com fome de aprender?"],
+    text: "Estou aberto a vagas de estágio e júnior em desenvolvimento fullstack. Me manda uma mensagem — respondo rápido.",
+    email: "paulorobertocabrallobo@gmail.com",
 }

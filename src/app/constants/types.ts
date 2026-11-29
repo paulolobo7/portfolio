@@ -130,3 +130,10 @@ export interface About {
   badge: { value: string; label: string }
   skillGroups: AboutSkillGroup[]
 }
+
+export interface Contact {
+  /** Título em três partes: o meio fica em violeta */
+  title: [string, string, string]
+  text: string
+  email: string
+}
