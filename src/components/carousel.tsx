@@ -55,7 +55,7 @@ export function Carousel({ label, slideLabels, children }: Props) {
       className="relative select-none rounded-[20px] outline-offset-8"
     >
       <div
-        className="-my-2 touch-pan-y overflow-hidden pb-11 pt-2 md:-mb-9"
+        className="touch-pan-y overflow-hidden rounded-[20px] shadow-stack"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (start.current = null)}
@@ -82,7 +82,7 @@ export function Carousel({ label, slideLabels, children }: Props) {
         </div>
       </div>
 
-      <div className="mt-2 flex items-center justify-center gap-[18px]">
+      <div className="mt-11 flex items-center justify-center gap-[18px] md:mt-4">
         <button
           type="button"
           aria-label="Anterior"

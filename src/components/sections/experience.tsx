@@ -40,7 +40,7 @@ export function Experience() {
                 />
                 <div className="mb-1 flex flex-col-reverse items-start gap-2.5 md:mb-1.5 md:flex-row md:flex-wrap md:items-baseline md:justify-between">
                   <h3 className="text-base font-semibold leading-[22px] md:text-[21px] md:leading-7">{exp.cargo}</h3>
-                  <span className={dateChip}>{exp.date}</span>
+                  {exp.date && <span className={dateChip}>{exp.date}</span>}
                 </div>
                 <p className="mb-2.5 text-[13px] font-medium leading-5 text-brand-violet md:mb-3.5 md:text-[15px] md:leading-[22px]">
                   {exp.empresa}

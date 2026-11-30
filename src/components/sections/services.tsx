@@ -63,7 +63,7 @@ export function Services() {
         role="tabpanel"
         id="painel-servicos"
         aria-labelledby={`aba-${active.id}`}
-        className="flex flex-wrap items-start gap-12 rounded-[20px] border border-line bg-[linear-gradient(135deg,rgba(37,26,77,0.55)_0%,rgba(20,16,41,0.75)_100%)] p-6 shadow-[0_24px_60px_-28px_rgba(124,58,237,0.6)] md:rounded-3xl md:p-11"
+        className="flex flex-wrap items-start gap-12 rounded-[20px] border border-line bg-[linear-gradient(135deg,rgba(37,26,77,0.55)_0%,rgba(20,16,41,0.75)_100%)] p-6 shadow-stack md:rounded-3xl md:p-11"
       >
         <div className="min-w-0 flex-[1_1_320px]">
           <div className="mb-3.5 flex items-center gap-3 md:mb-0 md:block">

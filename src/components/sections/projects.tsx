@@ -19,17 +19,21 @@ export function Projects() {
           ...projetos.map((project) => (
             <article
               key={project.id}
-              className="flex w-full flex-wrap overflow-hidden rounded-[20px] border border-line-strong bg-[linear-gradient(135deg,rgba(37,26,77,0.7)_0%,rgba(20,16,41,0.8)_100%)] shadow-glow"
+              className="flex w-full flex-wrap overflow-hidden rounded-[20px] border border-line-strong bg-[linear-gradient(135deg,rgba(37,26,77,0.7)_0%,rgba(20,16,41,0.8)_100%)]"
             >
               {project.img && (
-                <div className="relative min-h-[200px] min-w-0 flex-[999_1_520px] bg-page md:min-h-[340px]">
-                  <Image
-                    src={project.img}
-                    alt={project.imgAlt ?? project.title}
-                    fill
-                    sizes="(min-width: 1024px) 640px, 100vw"
-                    className="object-cover object-top"
-                  />
+                <div className="flex min-w-0 flex-[999_1_520px] items-center bg-[radial-gradient(ellipse_at_center,#443367_0%,#1d1834_65%,#141029_100%)] p-3 sm:p-5 lg:p-7">
+                  <div className="w-full overflow-hidden rounded-xl border border-white/15 bg-page shadow-[0_12px_32px_-12px_rgba(0,0,0,0.7)]">
+                    <Image
+                      src={project.img}
+                      alt={project.imgAlt ?? project.title}
+                      width={1917}
+                      height={965}
+                      quality={90}
+                      sizes="(min-width: 1024px) 60vw, 100vw"
+                      className="block h-auto w-full"
+                    />
+                  </div>
                 </div>
               )}
 
@@ -51,17 +55,19 @@ export function Projects() {
 
                 <div className="flex flex-wrap gap-3">
                   <ProjectPreview project={project} />
-                  {project.github && (
+                  {project.repositories?.map((repo) => (
                     <a
-                      href={project.github}
+                      key={repo.href}
+                      href={repo.href}
+                      aria-label={`Código do ${repo.label.toLowerCase()} de ${project.title} no GitHub`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-secondary min-h-[46px]"
                     >
                       <FaGithub aria-hidden="true" className="size-4" />
-                      Código
+                      {repo.label}
                     </a>
-                  )}
+                  ))}
                 </div>
               </div>
             </article>

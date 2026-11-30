@@ -22,7 +22,7 @@ export function Certificates() {
           return (
             <article
               key={cert.id}
-              className="flex w-full flex-wrap overflow-hidden rounded-[20px] border border-line-strong bg-[linear-gradient(135deg,rgba(37,26,77,0.7)_0%,rgba(20,16,41,0.8)_100%)] shadow-glow"
+              className="flex w-full flex-wrap overflow-hidden rounded-[20px] border border-line-strong bg-[linear-gradient(135deg,rgba(37,26,77,0.7)_0%,rgba(20,16,41,0.8)_100%)]"
             >
               <div
                 className={cn(

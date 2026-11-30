@@ -10,9 +10,9 @@ export const profile: Profile = {
     name: "Paulo Lobo",
     firstName: "Paulo",
     role: "Desenvolvedor Fullstack Júnior & estudante de ADS",
-    bio: "Construo aplicações web escaláveis, responsivas e acessíveis — TypeScript e React no front-end, Node.js no back-end. Vim do suporte técnico, passei por uma redação de rádio e hoje escrevo software.",
-    photo: "/paulolobo.png",
-    photoAlt: "Paulo Lobo, de frente, em foto de perfil",
+    bio: "Desenvolvo aplicações web com React, TypeScript e Node.js. Comecei no suporte técnico, atuei no desenvolvimento das aplicações da Rádio 92 e hoje sou desenvolvedor na SEEDS Tecnologia.",
+    photo: "/paulo-lobo-perfil.webp",
+    photoAlt: "Foto de perfil de Paulo Lobo",
     location: "São Luís, Maranhão",
     // cvUrl: "/curriculo-paulo-lobo.pdf",
 }
@@ -35,22 +35,38 @@ export const educacao: Education[] = [
     },
 ]
 
-// Experiências — da mais recente para a mais antiga
+// Experiências profissionais
 export const experiencias: Experience[] = [
+    {
+        id: 3,
+        empresa: "SEEDS Tecnologia — Empresa Júnior - CEUMA",
+        cargo: "Desenvolvedor",
+        date: "Desde 10/2026",
+        description: "Desenvolvo features e outras demandas relacionadas a softwares e outros projetos da SEEDS.",
+        skills: ["React.js", "Next.js", "TypeScript", "Node.js"],
+    },
+    {
+        id: 4,
+        empresa: "OAB",
+        cargo: "Estagiário — Suporte Técnico",
+        date: "Desde 07/2026",
+        description: "Atendimento inicial a usuários e suporte em demandas básicas de informática.",
+        skills: ["Suporte técnico", "Atendimento ao usuário"],
+    },
     {
         id: 1,
         empresa: "Rádio 92",
         cargo: "Estagiário — Desenvolvedor Fullstack",
         date: "04/2026 — 07/2026",
-        description: "Criei e mantive as aplicações web da emissora: interfaces responsivas em React.js e funcionalidades de back-end em Node.js. Trabalhei com uma equipe multidisciplinar em produtos que chegam direto à audiência da rádio.",
-        skills: ["React.js", "TypeScript", "Node.js", "React Native", "Fastify", "PostgreSQL", "Docker"],
+        description: "Criei e mantive as aplicações web da emissora: interfaces responsivas em React.js e funcionalidades de back-end em Node.js. Colaborei com uma equipe multidisciplinar no desenvolvimento dos produtos da emissora.",
+        skills: ["React.js", "Next.js", "TypeScript", "Node.js", "React Native", "Fastify", "PostgreSQL", "Docker"],
     },
     {
         id: 2,
         empresa: "IEMA — Diretoria",
         cargo: "Estagiário — Suporte Técnico",
         date: "08/2025 — 12/2025",
-        description: "Minha entrada na área. Atendi demandas reais de computadores, sistemas e rede, aprendi a comunicar solução para quem não é técnico e dei suporte em eventos de grande porte, garantindo equipamentos e sistemas no ar.",
+        description: "Prestei suporte a usuários em demandas de computadores, sistemas e redes. Também dei suporte técnico a equipamentos e sistemas durante eventos.",
         skills: ["Suporte técnico", "Gestão de redes", "Manutenção de hardware"],
     },
 ]
@@ -69,20 +85,23 @@ export const projetos: Projects[] = [
         id: 1,
         title: "Routines",
         status: "No ar",
-        description: "Ferramenta para criar, organizar e acompanhar rotinas diárias de forma simples, com o método Pomodoro para sustentar a produtividade ao longo do dia.",
+        description: "Aplicação web para organizar tarefas recorrentes, acompanhar rotinas diárias e cronometrar sessões de foco com a técnica Pomodoro.",
         skills: ["TypeScript", "React.js", "Next.js", "Tailwind CSS"],
         iframeUrl: "https://routines-six.vercel.app/",
         link: "https://routines-six.vercel.app",
-        github: "https://github.com/paulolobo7/routines",
-        img: "/routines.png",
-        imgAlt: "Tela do Routines com a lista de rotinas diárias ao lado do cronômetro Pomodoro",
+        repositories: [
+            { label: "Front-end", href: "https://github.com/paulolobo7/routines" },
+            { label: "Back-end", href: "https://github.com/paulolobo7/routines-api" },
+        ],
+        img: "/routines-projeto.png",
+        imgAlt: "Tela do Routines com o cronômetro Pomodoro em 25 minutos sobre uma paisagem ao entardecer",
     },
 ]
 
 // Último slide do carrossel de projetos
 export const projetosCta: CallToAction = {
-    title: "Novos projetos entram aqui",
-    text: "Os outros repositórios estão no GitHub, e cada projeto que for ao ar ganha um slide neste carrossel.",
+    title: "Mais projetos no GitHub",
+    text: "Consulte os repositórios e o código dos meus projetos.",
     href: "https://github.com/paulolobo7",
     label: "Ver o GitHub",
 }
@@ -138,7 +157,7 @@ export const certificados: Certification[] = [
 const totalHoras = certificados.reduce((soma, cert) => soma + (parseInt(cert.hours ?? "", 10) || 0), 0)
 
 export const stats: Stat[] = [
-    { value: String(experiencias.length), label: experiencias.length === 1 ? "Estágio" : "Estágios" },
+    { value: String(experiencias.length), label: experiencias.length === 1 ? "Experiência" : "Experiências" },
     { value: String(certificados.length), label: "Certificados" },
     { value: `${totalHoras}h`, label: "Em formação", highlight: true },
 ]
@@ -154,13 +173,13 @@ export const sectionHeadings: Record<string, SectionHeading> = {
         eyebrow: "Trajetória",
         title: "Experiência",
         highlight: "e formação",
-        subtitle: "Do primeiro estágio em suporte técnico à graduação em andamento.",
+        subtitle: "Experiência em suporte técnico e desenvolvimento de software.",
     },
     projetos: {
         eyebrow: "Projetos",
         title: "O que eu",
         highlight: "construí",
-        subtitle: "Código aberto e no ar — dá para abrir e usar agora.",
+        subtitle: "Aplicações publicadas com código disponível no GitHub.",
     },
     certificados: {
         eyebrow: "Certificados",
@@ -170,9 +189,9 @@ export const sectionHeadings: Record<string, SectionHeading> = {
     },
     servicos: {
         eyebrow: "O que eu faço",
-        title: "Do banco de dados",
-        highlight: "ao pixel",
-        subtitle: "Escolha uma frente para ver o que eu entrego nela e com o que eu trabalho.",
+        title: "Código sólido, ",
+        highlight: "interfaces vivas",
+        subtitle: "Explore cada frente para ver minhas entregas e as stacks que utilizo.",
     },
 }
 
@@ -183,7 +202,7 @@ export const servicos: ServiceArea[] = [
         label: "Front-end",
         icon: LuCode,
         description: "Interfaces responsivas e acessíveis, montadas componente a componente e testadas no celular antes de ir para o ar.",
-        usedAt: "Rádio 92 · Routines · Incode Tech School",
+        usedAt: "Rádio 92 · Routines · Incode Tech School · Seeds",
         tools: [
             { name: "React.js", icon: SiReact, mark: "Re" },
             { name: "Next.js", icon: SiNextdotjs, mark: "N" },
@@ -240,15 +259,14 @@ export const servicos: ServiceArea[] = [
 // Seção "Sobre mim"
 export const sobre: About = {
     paragraphs: [
-        "Entrei na tecnologia pelo suporte técnico, no IEMA, resolvendo problemas de máquina, sistema e rede — e aprendendo a conversar com quem está do outro lado do balcão.",
-        "Hoje sou graduando em Análise e Desenvolvimento de Sistemas no CEUMA e escrevo software: já entreguei interfaces em React e serviços em Node.js para a Rádio 92, e mantenho projetos próprios no ar.",
+        "Comecei no suporte técnico no IEMA, atendendo usuários e resolvendo problemas de computadores, sistemas e redes. Desde julho de 2026, presto suporte básico de informática aos usuários da OAB.",
+        "Curso Análise e Desenvolvimento de Sistemas no CEUMA. Na Rádio 92, desenvolvi interfaces em React e funcionalidades de back-end em Node.js. Hoje atuo na SEEDS Tecnologia e mantenho o Routines, um projeto próprio.",
     ],
     photos: [
-        { src: "/paulolobo.png", alt: "Paulo Lobo, de frente, em foto de perfil", badge: "Quem sou" },
-        { src: "/routines.png", alt: "Tela do Routines com a lista de rotinas diárias e o cronômetro Pomodoro", badge: "O que construo", highlight: true },
+        { src: "/paulolobo.png", alt: "Foto de perfil de Paulo Lobo", badge: "Quem sou" },
     ],
     badge: {
-        value: `${experiencias.length} ${experiencias.length === 1 ? "estágio" : "estágios"}`,
+        value: `${experiencias.length} ${experiencias.length === 1 ? "experiência" : "experiências"}`,
         label: "na área, desde 2025",
     },
     skillGroups: [
@@ -261,7 +279,7 @@ export const sobre: About = {
 
 // Chamada final para contato. Os links (GitHub, LinkedIn, WhatsApp) vêm de social-media.ts
 export const contato: Contact = {
-    title: ["Procurando um dev", "júnior", "com fome de aprender?"],
-    text: "Estou aberto a vagas de estágio e júnior em desenvolvimento fullstack. Me manda uma mensagem — respondo rápido.",
+    title: ["Está procurando um ", "Desenvolvedor", "Júnior ou Freelancer?"],
+    text: "Estou aberto a projetos freelancers e a oportunidades de estágios ou vagas em desenvolvimento fullstack.",
     email: "paulorobertocabrallobo@gmail.com",
 }

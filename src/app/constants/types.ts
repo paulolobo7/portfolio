@@ -39,7 +39,7 @@ export interface Experience {
     id: number
     empresa: string
     cargo: string
-    date: string
+    date?: string
     description: string
     skills: string[]
 }
@@ -52,7 +52,7 @@ export interface Projects {
     /** Selo acima do título, ex.: "No ar" */
     status?: string
     link?: string
-    github?: string
+    repositories?: { label: string; href: string }[]
     /** Endereço aberto no modal de visualização */
     iframeUrl?: string
     img?: string

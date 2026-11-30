@@ -26,6 +26,7 @@ export function About() {
                   src={photo.src}
                   alt={photo.alt}
                   width={480}
+                  quality={90}
                   height={460}
                   className="h-[150px] w-full object-cover object-top md:h-[230px]"
                 />
@@ -39,6 +40,10 @@ export function About() {
                 </figcaption>
               </figure>
             ))}
+            <div className="mt-6 flex flex-col items-center justify-center gap-3 rounded-[14px] border border-line-strong bg-surface px-2 md:mt-9 md:rounded-2xl">
+              <span className="text-sm font-semibold text-ink-secondary">O que construo</span>
+              <a href="#projetos" className="btn-primary">Ver projetos</a>
+            </div>
           </div>
 
           <div className="absolute -bottom-[22px] left-4 inline-flex flex-col rounded-[14px] bg-brand-gradient px-[18px] py-2.5 shadow-[0_18px_44px_-14px_rgba(124,58,237,0.9)] md:-bottom-7 md:left-6 md:rounded-2xl md:px-6 md:py-3.5">

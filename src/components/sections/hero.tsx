@@ -97,6 +97,7 @@ export function Hero() {
                   alt={profile.photoAlt}
                   fill
                   priority
+                  quality={90}
                   sizes="(min-width: 768px) 380px, 230px"
                   className="object-cover"
                 />

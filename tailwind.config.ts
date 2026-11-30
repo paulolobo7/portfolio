@@ -72,6 +72,7 @@ const config: Config = {
         "page-gradient": "linear-gradient(135deg, #0a0813 0%, #0a0813 55%, #1b1038 100%)",
       },
       boxShadow: {
+        stack: "0 24px 60px -28px rgba(124, 58, 237, 0.6)",
         card: "0 4px 20px -2px rgba(0, 0, 0, 0.5)",
         "card-hover": "0 8px 30px -4px rgba(0, 0, 0, 0.7)",
         accent: "0 10px 32px -8px rgba(124, 58, 237, 0.7)",
