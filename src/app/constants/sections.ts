@@ -96,6 +96,18 @@ export const projetos: Projects[] = [
         img: "/routines-projeto.png",
         imgAlt: "Tela do Routines com o cronômetro Pomodoro em 25 minutos sobre uma paisagem ao entardecer",
     },
+    {
+        id: 2,
+        title: "Rádio 92 · MVP",
+        description: "Os ouvintes podem ler as notícias da Rádio 92 no aplicativo e continuar ouvindo a programação com o app em segundo plano. Pelo painel web em Next.js, os jornalistas publicam as notícias que aparecem no feed do aplicativo.",
+        skills: ["React Native", "Expo", "NativeWind", "Zustand", "Next.js", "TypeScript", "Node.js", "Fastify", "Prisma", "PostgreSQL", "Docker"],
+    },
+    {
+        id: 3,
+        title: "Portal IOA/ITC · MVP",
+        description: "Portal da parceria entre IOA, ITC e Universidade Ceuma. Quem procura um curso pode consultar o catálogo, conhecer os docentes e registrar interesse. A equipe administra os cursos e acompanha os interessados pelo painel.",
+        skills: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
+    },
 ]
 
 // Último slide do carrossel de projetos
@@ -179,7 +191,7 @@ export const sectionHeadings: Record<string, SectionHeading> = {
         eyebrow: "Projetos",
         title: "O que eu",
         highlight: "construí",
-        subtitle: "Aplicações publicadas com código disponível no GitHub.",
+        subtitle: "Projetos próprios e aplicações que desenvolvi em equipe.",
     },
     certificados: {
         eyebrow: "Certificados",
