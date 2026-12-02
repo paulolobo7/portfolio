@@ -21,21 +21,19 @@ export function Projects() {
               key={project.id}
               className="flex w-full flex-wrap overflow-hidden rounded-[20px] border border-line-strong bg-[linear-gradient(135deg,rgba(37,26,77,0.7)_0%,rgba(20,16,41,0.8)_100%)]"
             >
-              {project.img && (
-                <div className="flex min-w-0 flex-[999_1_520px] items-center bg-[radial-gradient(ellipse_at_center,#443367_0%,#1d1834_65%,#141029_100%)] p-3 sm:p-5 lg:p-7">
-                  <div className="w-full overflow-hidden rounded-xl border border-white/15 bg-page shadow-[0_12px_32px_-12px_rgba(0,0,0,0.7)]">
-                    <Image
-                      src={project.img}
-                      alt={project.imgAlt ?? project.title}
-                      width={1917}
-                      height={965}
-                      quality={90}
-                      sizes="(min-width: 1024px) 60vw, 100vw"
-                      className="block h-auto w-full"
-                    />
-                  </div>
+              <div className="flex min-w-0 flex-[999_1_520px] items-center bg-[radial-gradient(ellipse_at_center,#443367_0%,#1d1834_65%,#141029_100%)] p-3 sm:p-5 lg:p-7">
+                <div className="w-full overflow-hidden rounded-xl border border-white/15 bg-page shadow-[0_12px_32px_-12px_rgba(0,0,0,0.7)]">
+                  <Image
+                    src={project.img ?? "/capa-projeto.webp"}
+                    alt={project.img ? (project.imgAlt ?? project.title) : ""}
+                    width={1917}
+                    height={965}
+                    quality={90}
+                    sizes="(min-width: 1024px) 60vw, 100vw"
+                    className="block h-auto w-full"
+                  />
                 </div>
-              )}
+              </div>
 
               <div className="flex min-w-0 flex-[1_1_380px] flex-col justify-center p-6 md:p-10">
                 {project.status && (
@@ -47,28 +45,30 @@ export function Projects() {
                 <h3 className="mb-3 text-2xl font-bold leading-[30px] tracking-[-0.02em] md:text-[32px] md:leading-[38px]">
                   {project.title}
                 </h3>
-                <p className="mb-[22px] text-sm leading-6 text-ink-secondary md:text-[15px] md:leading-[25px]">
+                <p className="mb-[22px] max-w-prose text-sm leading-6 text-ink-secondary md:text-[15px] md:leading-[25px]">
                   {project.description}
                 </p>
 
-                <TagList items={project.skills} className="mb-[26px]" />
+                <TagList items={project.skills} />
 
-                <div className="flex flex-wrap gap-3">
-                  <ProjectPreview project={project} />
-                  {project.repositories?.map((repo) => (
-                    <a
-                      key={repo.href}
-                      href={repo.href}
-                      aria-label={`Código do ${repo.label.toLowerCase()} de ${project.title} no GitHub`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-secondary min-h-[46px]"
-                    >
-                      <FaGithub aria-hidden="true" className="size-4" />
-                      {repo.label}
-                    </a>
-                  ))}
-                </div>
+                {(project.iframeUrl || !!project.repositories?.length) && (
+                  <div className="mt-[26px] flex flex-wrap gap-3">
+                    {project.iframeUrl && <ProjectPreview project={project} />}
+                    {project.repositories?.map((repo) => (
+                      <a
+                        key={repo.href}
+                        href={repo.href}
+                        aria-label={`Código do ${repo.label.toLowerCase()} de ${project.title} no GitHub`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary min-h-[46px]"
+                      >
+                        <FaGithub aria-hidden="true" className="size-4" />
+                        {repo.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
           )),
