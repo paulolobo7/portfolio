@@ -3,7 +3,7 @@ import type { Contact, CallToAction, About, SectionHeading, ServiceArea, Stat, P
 import { LuCode, LuServer, LuSmartphone, LuLayers, LuNetwork, LuCpu, LuPlug, LuCodeXml, LuMonitor } from "react-icons/lu"
 import {
     SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiHtml5, SiCss, SiJavascript, SiFigma,
-    SiNodedotjs, SiFastify, SiSpringboot, SiPostgresql, SiPython, SiGit, SiGithub, SiDocker,
+    SiNodedotjs, SiFastify, SiSpringboot, SiPostgresql, SiPython, SiGit, SiGithub, SiDocker, SiClaude, SiOpenai,
 } from "react-icons/si"
 import { FaJava } from "react-icons/fa"
 
@@ -259,12 +259,14 @@ export const servicos: ServiceArea[] = [
         id: "infra",
         label: "Ferramentas e infra",
         icon: LuLayers,
-        description: "Versionamento no dia a dia, ambiente containerizado para rodar igual em qualquer máquina, e a base de redes e hardware de onde eu vim.",
+        description: "Versionamento no dia a dia, ambiente containerizado para rodar igual em qualquer máquina, desenvolvimento com IA para otimizar tarefas e a base de redes e hardware de onde eu vim.",
         usedAt: "IEMA · Rádio 92",
         tools: [
             { name: "Git", icon: SiGit, mark: "Git" },
             { name: "GitHub", icon: SiGithub, mark: "GH" },
             { name: "Docker", icon: SiDocker, mark: "Dk" },
+            { name: "Claude Code", icon: SiClaude, mark: "CC" },
+            { name: "Codex", icon: SiOpenai, mark: "Cx" },
             { name: "Redes", icon: LuNetwork, mark: "Net" },
             { name: "Hardware", icon: LuCpu, mark: "Hw" },
         ],
@@ -287,7 +289,7 @@ export const sobre: About = {
     skillGroups: [
         { title: "Front-end", icon: LuCodeXml, items: "React.js, Next.js, TypeScript, Tailwind CSS" },
         { title: "Back-end", icon: LuServer, items: "Node.js, Fastify, Java, Spring Boot, PostgreSQL", highlight: true },
-        { title: "Ferramentas", icon: LuLayers, items: "Git, GitHub, Docker, Figma" },
+        { title: "Ferramentas", icon: LuLayers, items: "Git, GitHub, Docker, Figma, Claude Code, Codex" },
         { title: "Infra e suporte", icon: LuMonitor, items: "Redes, hardware, atendimento ao usuário", highlight: true },
     ],
 }
