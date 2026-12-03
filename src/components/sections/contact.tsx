@@ -46,24 +46,10 @@ export function Contact() {
         </div>
       </div>
 
-      <footer className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-7 text-center md:flex-row md:text-left">
+      <footer className="mt-12 border-t border-line pt-7 text-center md:text-left">
         <span className="text-[13px] text-ink-muted">
           {profile.name} · {profile.location}
         </span>
-        <ul className="flex flex-wrap justify-center gap-6">
-          {socialMedia.map(({ name, href }) => (
-            <li key={name}>
-              <a
-                href={href}
-                target={isExternal(href) ? "_blank" : undefined}
-                rel={isExternal(href) ? "noopener noreferrer" : undefined}
-                className="text-[13px] text-ink-muted transition-colors hover:text-brand-violet"
-              >
-                {name}
-              </a>
-            </li>
-          ))}
-        </ul>
       </footer>
     </section>
   )
