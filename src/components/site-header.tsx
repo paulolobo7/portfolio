@@ -19,7 +19,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-line/80 bg-page/80 backdrop-blur-[14px]">
-        <div className="mx-auto flex min-h-[62px] max-w-[1200px] items-center justify-between gap-5 px-5 md:min-h-[76px] md:px-12">
+        <div className="page-container flex min-h-[62px] items-center justify-between gap-5 md:min-h-[76px]">
           <a href="#inicio" className="text-lg font-bold tracking-tight text-ink md:text-xl">
             Paulo<span className="text-brand-violet">Lobo</span>
           </a>

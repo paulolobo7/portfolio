@@ -14,7 +14,7 @@ export default function Home() {
       <BackgroundGlows />
       <SiteHeader />
 
-      <main className="relative mx-auto max-w-[1200px] px-5 md:px-12">
+      <main className="page-container relative">
         <Hero />
         <Services />
         <About />

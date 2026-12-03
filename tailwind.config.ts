@@ -36,6 +36,11 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        "wide-desktop": {
+          raw: "(min-width: 1280px) and (hover: hover) and (pointer: fine)",
+        },
+      },
       colors: {
         ...tokens,
         background: "var(--background)",

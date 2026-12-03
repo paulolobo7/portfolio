@@ -19,7 +19,7 @@ export function Projects() {
           ...projetos.map((project) => (
             <article
               key={project.id}
-              className="flex w-full flex-wrap overflow-hidden rounded-[20px] border border-line-strong bg-[linear-gradient(135deg,rgba(37,26,77,0.7)_0%,rgba(20,16,41,0.8)_100%)]"
+              className="flex w-full flex-wrap overflow-hidden rounded-[20px] wide-desktop:grid wide-desktop:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] border border-line-strong bg-[linear-gradient(135deg,rgba(37,26,77,0.7)_0%,rgba(20,16,41,0.8)_100%)]"
             >
               <div className="flex min-w-0 flex-[999_1_520px] items-center bg-[radial-gradient(ellipse_at_center,#443367_0%,#1d1834_65%,#141029_100%)] p-3 sm:p-5 lg:p-7">
                 <div className="w-full overflow-hidden rounded-xl border border-white/15 bg-page shadow-[0_12px_32px_-12px_rgba(0,0,0,0.7)]">
