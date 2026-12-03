@@ -1,4 +1,4 @@
-import type { Contact, CallToAction, About, SectionHeading, ServiceArea, Stat, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
+import type { Contact, CallToAction, About, SectionHeading, ServiceArea, Profile, NavLink, Education, Experience, Projects, Certification } from "./types"
 
 import { LuCode, LuServer, LuSmartphone, LuLayers, LuNetwork, LuCpu, LuPlug, LuCodeXml, LuMonitor } from "react-icons/lu"
 import {
@@ -166,14 +166,8 @@ export const certificados: Certification[] = [
     },
 ]
 
-// Métricas da abertura — calculadas a partir dos arrays acima, para nunca ficarem desatualizadas
+// Carga horária dos certificados exibida no título da seção
 const totalHoras = certificados.reduce((soma, cert) => soma + (parseInt(cert.hours ?? "", 10) || 0), 0)
-
-export const stats: Stat[] = [
-    { value: String(experiencias.length), label: experiencias.length === 1 ? "Experiência" : "Experiências" },
-    { value: String(certificados.length), label: "Certificados" },
-    { value: `${totalHoras}h`, label: "Em formação", highlight: true },
-]
 
 // Cabeçalhos das seções: título em branco + trecho destacado em violeta
 export const sectionHeadings: Record<string, SectionHeading> = {

@@ -1,6 +1,6 @@
 import Image from "next/image"
 import { ArrowRight, Download, Hand } from "lucide-react"
-import { contactCta, profile, stats } from "@/app/constants/sections"
+import { contactCta, profile } from "@/app/constants/sections"
 import { cn } from "@/lib/utils"
 
 // Esferas que orbitam a foto. As classes ficam literais para o Tailwind encontrá-las.
@@ -56,22 +56,6 @@ export function Hero() {
             </a>
           )}
         </div>
-
-        <dl className="mt-10 flex justify-between gap-3 border-y border-line px-2 py-[22px] md:mt-12 md:justify-start md:gap-11 md:border-0 md:p-0">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex min-w-0 flex-1 flex-col gap-1 md:flex-none">
-              <dt className="order-2 text-[11px] leading-4 text-ink-muted md:text-xs">{stat.label}</dt>
-              <dd
-                className={cn(
-                  "order-1 text-[26px] font-bold leading-[30px] tracking-[-0.02em] md:text-[30px] md:leading-[34px]",
-                  stat.highlight ? "text-brand-blue" : "text-brand-violet"
-                )}
-              >
-                {stat.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
       <div className="flex min-w-0 justify-center md:flex-[1_1_440px]">
