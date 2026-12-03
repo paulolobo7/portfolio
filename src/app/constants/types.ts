@@ -20,13 +20,6 @@ export interface Profile {
   cvUrl?: string
 }
 
-export interface Stat {
-  value: string
-  label: string
-  /** Usa o azul em vez do violeta (no máximo uma por linha) */
-  highlight?: boolean
-}
-
 export interface Education {
     id: number
     institution: string
