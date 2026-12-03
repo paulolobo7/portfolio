@@ -21,18 +21,24 @@ export function Carousel({ label, slideLabels, children }: Props) {
   const start = useRef<{ x: number; y: number } | null>(null)
   const total = children.length
 
+  // Distância entre o início de dois slides (largura do slide + gap).
+  const step = (track: HTMLDivElement) => {
+    const [first, second] = track.children as HTMLCollectionOf<HTMLElement>
+    return second ? second.offsetLeft - first.offsetLeft : track.clientWidth
+  }
+
   const go = (index: number) => {
     const track = viewport.current
     if (!track || total === 0) return
 
     const next = (index + total) % total
-    track.scrollTo({ left: next * track.clientWidth })
+    track.scrollTo({ left: next * step(track) })
   }
 
   const syncCurrent = (track: HTMLDivElement) => {
     if (track.clientWidth === 0) return
 
-    const nearest = Math.round(track.scrollLeft / track.clientWidth)
+    const nearest = Math.round(track.scrollLeft / step(track))
     setCurrent(Math.max(0, Math.min(total - 1, nearest)))
   }
 
@@ -80,7 +86,7 @@ export function Carousel({ label, slideLabels, children }: Props) {
       <div
         ref={viewport}
         tabIndex={-1}
-        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none scroll-smooth rounded-[20px] shadow-stack motion-reduce:scroll-auto"
+        className="flex gap-4 snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none md:gap-6 scroll-smooth rounded-[20px] shadow-stack motion-reduce:scroll-auto"
         onScroll={(e) => syncCurrent(e.currentTarget)}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
