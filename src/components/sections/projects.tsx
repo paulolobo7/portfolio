@@ -77,7 +77,7 @@ export function Projects() {
             href={projetosCta.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full flex-col items-center justify-center gap-3.5 rounded-[20px] border border-dashed border-[#3d3468] bg-[radial-gradient(circle_at_50%_0%,rgba(37,26,77,0.55)_0%,rgba(20,16,41,0.35)_70%)] p-8 text-center text-ink-muted md:p-12"
+            className="flex w-full flex-col items-center justify-center gap-3.5 rounded-[20px] border border-dashed border-line-strong/50 bg-[radial-gradient(circle_at_50%_0%,rgba(37,26,77,0.55)_0%,rgba(20,16,41,0.35)_70%)] p-8 text-center text-ink-muted md:p-12"
           >
             <span className="inline-flex size-[60px] items-center justify-center rounded-full bg-tint-violet text-brand-violet">
               <Plus aria-hidden="true" className="size-[26px]" strokeWidth={1.5} />
