@@ -9,7 +9,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 export const metadata: Metadata = {
   title: "Paulo Lobo — Desenvolvedor Fullstack",
   description:
-    "Portfólio de Paulo Lobo, desenvolvedor fullstack júnior: TypeScript e React no front-end, Node.js no back-end.",
+    "Portfólio de Paulo Lobo, desenvolvedor fullstack júnior: TypeScript e React no front-end, Node.js, Java e Spring Boot no back-end.",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
