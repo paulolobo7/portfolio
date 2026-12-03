@@ -27,13 +27,16 @@ export function Hero() {
     >
       <div className="min-w-0 md:flex-[999_1_520px]">
         <h1 className="text-[38px] font-bold leading-[44px] tracking-[-0.03em] md:text-6xl md:leading-[64px]">
-          Olá, eu sou o <span className="text-brand-violet">{profile.firstName}</span>{" "}
-          <Hand
-            role="img"
-            aria-label="Aceno"
-            strokeWidth={1.5}
-            className="hidden size-12 -translate-y-1.5 align-middle text-brand-blue md:inline"
-          />
+          Olá, eu sou o{" "}
+          <span className="whitespace-nowrap">
+            <span className="text-brand-violet">{profile.firstName}</span>{" "}
+            <Hand
+              role="img"
+              aria-label="Aceno"
+              strokeWidth={1.5}
+              className="hidden size-12 -translate-y-1.5 align-middle text-brand-blue md:inline"
+            />
+          </span>
         </h1>
 
         <p className="mt-3.5 text-[15px] font-semibold leading-6 text-brand-blue md:mt-[18px] md:text-[17px]">
