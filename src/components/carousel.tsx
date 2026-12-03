@@ -79,7 +79,8 @@ export function Carousel({ label, slideLabels, children }: Props) {
     >
       <div
         ref={viewport}
-        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth rounded-[20px] shadow-stack motion-reduce:scroll-auto"
+        tabIndex={-1}
+        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none scroll-smooth rounded-[20px] shadow-stack motion-reduce:scroll-auto"
         onScroll={(e) => syncCurrent(e.currentTarget)}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -112,7 +113,7 @@ export function Carousel({ label, slideLabels, children }: Props) {
           type="button"
           aria-label="Anterior"
           onClick={() => go(current - 1)}
-          className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-surface/70 text-ink-secondary transition-[transform,border-color] duration-200 hover:scale-[1.08] hover:border-brand-violet active:scale-95 md:size-[46px]"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-surface/70 text-ink-secondary transition-[transform,border-color] duration-200 hover:scale-[1.08] hover:border-brand-violet hover:text-ink active:scale-95 md:size-[46px]"
         >
           <ChevronLeft aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
         </button>
@@ -131,7 +132,7 @@ export function Carousel({ label, slideLabels, children }: Props) {
                 aria-hidden="true"
                 className={cn(
                   "block h-2 rounded-full transition-[width] duration-300",
-                  i === current ? "w-7 bg-[linear-gradient(90deg,#7c3aed_0%,#2563eb_100%)]" : "w-2 bg-line-strong"
+                  i === current ? "w-7 bg-brand-gradient" : "w-2 bg-line-strong"
                 )}
               />
             </button>
@@ -142,7 +143,7 @@ export function Carousel({ label, slideLabels, children }: Props) {
           type="button"
           aria-label="Próximo"
           onClick={() => go(current + 1)}
-          className="inline-flex size-11 items-center justify-center rounded-full bg-brand-gradient text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.8)] transition-transform duration-200 hover:scale-[1.08] active:scale-95 md:size-[46px]"
+          className="inline-flex size-11 items-center justify-center rounded-full bg-brand-gradient text-white shadow-accent transition-[transform,box-shadow] duration-200 hover:scale-[1.08] active:scale-95 md:size-[46px]"
         >
           <ChevronRight aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
         </button>

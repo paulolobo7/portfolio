@@ -126,3 +126,15 @@
     @apply transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-[3px] hover:border-line-strong;
   }
 }
+
+@layer utilities {
+  /* Esconde a barra de rolagem sem tirar a rolagem (Firefox, Chromium, Safari) */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
