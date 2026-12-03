@@ -38,12 +38,6 @@
     color: var(--foreground);
   }
 
-  @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-    html {
-      zoom: 1.25;
-    }
-  }
-
   section[id] {
     scroll-margin-top: 96px;
   }
@@ -100,6 +94,10 @@
 }
 
 @layer components {
+  .page-container {
+    @apply mx-auto max-w-[1200px] px-5 md:px-12 wide-desktop:max-w-[1600px];
+  }
+
   /* Rótulo em pílula que abre cada seção ("O que eu faço", "Projetos"...) */
   .eyebrow {
     @apply inline-flex items-center gap-2 rounded-full border border-line bg-tint-violet px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-brand-violet;
