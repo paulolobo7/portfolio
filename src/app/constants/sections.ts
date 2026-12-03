@@ -3,13 +3,14 @@ import type { Contact, CallToAction, About, SectionHeading, ServiceArea, Stat, P
 import { LuCode, LuServer, LuSmartphone, LuLayers, LuNetwork, LuCpu, LuPlug, LuCodeXml, LuMonitor } from "react-icons/lu"
 import {
     SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiHtml5, SiCss, SiJavascript, SiFigma,
-    SiNodedotjs, SiFastify, SiPostgresql, SiPython, SiGit, SiGithub, SiDocker,
+    SiNodedotjs, SiFastify, SiSpringboot, SiPostgresql, SiPython, SiGit, SiGithub, SiDocker,
 } from "react-icons/si"
+import { FaJava } from "react-icons/fa"
 
 export const profile: Profile = {
     name: "Paulo Lobo",
     firstName: "Paulo",
-    role: "Desenvolvedor Fullstack Júnior & estudante de ADS",
+    role: "Desenvolvedor Fullstack Júnior",
     bio: "Desenvolvo aplicações web com React, TypeScript e Node.js. Comecei no suporte técnico, atuei no desenvolvimento das aplicações da Rádio 92 e hoje sou desenvolvedor na SEEDS Tecnologia.",
     photo: "/paulo-lobo-perfil.webp",
     photoAlt: "Foto de perfil de Paulo Lobo",
@@ -235,6 +236,8 @@ export const servicos: ServiceArea[] = [
         tools: [
             { name: "Node.js", icon: SiNodedotjs, mark: "No" },
             { name: "Fastify", icon: SiFastify, mark: "Fy" },
+            { name: "Java", icon: FaJava, mark: "Jv" },
+            { name: "Spring Boot", icon: SiSpringboot, mark: "SB" },
             { name: "PostgreSQL", icon: SiPostgresql, mark: "Pg" },
             { name: "APIs REST", icon: LuPlug, mark: "API" },
             { name: "Python", icon: SiPython, mark: "Py" },
@@ -283,7 +286,7 @@ export const sobre: About = {
     },
     skillGroups: [
         { title: "Front-end", icon: LuCodeXml, items: "React.js, Next.js, TypeScript, Tailwind CSS" },
-        { title: "Back-end", icon: LuServer, items: "Node.js, Fastify, PostgreSQL", highlight: true },
+        { title: "Back-end", icon: LuServer, items: "Node.js, Fastify, Java, Spring Boot, PostgreSQL", highlight: true },
         { title: "Ferramentas", icon: LuLayers, items: "Git, GitHub, Docker, Figma" },
         { title: "Infra e suporte", icon: LuMonitor, items: "Redes, hardware, atendimento ao usuário", highlight: true },
     ],
