@@ -16,10 +16,25 @@ const pad = (n: number) => String(n).padStart(2, "0")
 
 export function Carousel({ label, slideLabels, children }: Props) {
   const [current, setCurrent] = useState(0)
+  const viewport = useRef<HTMLDivElement>(null)
+  const suppressClick = useRef(false)
   const start = useRef<{ x: number; y: number } | null>(null)
   const total = children.length
 
-  const go = (index: number) => setCurrent((index + total) % total)
+  const go = (index: number) => {
+    const track = viewport.current
+    if (!track || total === 0) return
+
+    const next = (index + total) % total
+    track.scrollTo({ left: next * track.clientWidth })
+  }
+
+  const syncCurrent = (track: HTMLDivElement) => {
+    if (track.clientWidth === 0) return
+
+    const nearest = Math.round(track.scrollLeft / track.clientWidth)
+    setCurrent(Math.max(0, Math.min(total - 1, nearest)))
+  }
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") {
@@ -31,16 +46,24 @@ export function Carousel({ label, slideLabels, children }: Props) {
     }
   }
 
-  // Arrastar para os lados troca de slide (toque e mouse)
+  // O toque e o trackpad rolam nativamente. O arrasto com mouse também troca de slide.
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    start.current = { x: e.clientX, y: e.clientY }
+    suppressClick.current = false
+    if (e.pointerType === "mouse" && e.button === 0) {
+      start.current = { x: e.clientX, y: e.clientY }
+    }
   }
+
   const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
-    if (!start.current) return
+    if (e.pointerType !== "mouse" || !start.current) return
+
     const dx = e.clientX - start.current.x
     const dy = e.clientY - start.current.y
     start.current = null
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1))
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      suppressClick.current = true
+      go(current + (dx < 0 ? 1 : -1))
+    }
   }
 
   if (total === 0) return null
@@ -55,31 +78,33 @@ export function Carousel({ label, slideLabels, children }: Props) {
       className="relative select-none rounded-[20px] outline-offset-8"
     >
       <div
-        className="touch-pan-y overflow-hidden rounded-[20px] shadow-stack"
+        ref={viewport}
+        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth rounded-[20px] shadow-stack motion-reduce:scroll-auto"
+        onScroll={(e) => syncCurrent(e.currentTarget)}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
+        onPointerLeave={() => (start.current = null)}
         onPointerCancel={() => (start.current = null)}
+        onDragStart={(e) => e.preventDefault()}
+        onClickCapture={(e) => {
+          if (e.detail > 0 && suppressClick.current) {
+            e.preventDefault()
+            e.stopPropagation()
+          }
+        }}
       >
-        <div
-          className="flex items-stretch transition-transform duration-[650ms] ease-[cubic-bezier(0.22,0.8,0.2,1)] will-change-transform"
-          style={{ transform: `translate3d(${-100 * current}%, 0, 0)` }}
-        >
-          {children.map((slide, i) => (
-            <div
-              key={i}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} de ${total}`}
-              inert={i !== current}
-              className={cn(
-                "flex min-w-0 flex-[0_0_100%] transition-[visibility]",
-                i === current ? "visible duration-0" : "invisible delay-[650ms] duration-0"
-              )}
-            >
-              {slide}
-            </div>
-          ))}
-        </div>
+        {children.map((slide, i) => (
+          <div
+            key={i}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} de ${total}`}
+            inert={i !== current}
+            className="flex min-w-0 flex-[0_0_100%] snap-start"
+          >
+            {slide}
+          </div>
+        ))}
       </div>
 
       <div className="mt-11 flex items-center justify-center gap-[18px] md:mt-4">
