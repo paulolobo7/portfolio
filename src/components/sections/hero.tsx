@@ -1,6 +1,8 @@
+"use client"
+
 import Image from "next/image"
 import { ArrowRight, Download, Hand } from "lucide-react"
-import { contactCta, profile } from "@/app/constants/sections"
+import { useLanguage } from "@/app/providers/language"
 import { cn } from "@/lib/utils"
 
 // Esferas que orbitam a foto. As classes ficam literais para o Tailwind encontrá-las.
@@ -20,6 +22,9 @@ const orbs = [
 ]
 
 export function Hero() {
+  const { t } = useLanguage()
+  const { profile, contactCta, ui } = t
+
   return (
     <section
       id="inicio"
@@ -27,12 +32,12 @@ export function Hero() {
     >
       <div className="min-w-0 md:flex-[999_1_520px]">
         <h1 className="text-[38px] font-bold leading-[44px] tracking-[-0.03em] md:text-6xl md:leading-[64px]">
-          Olá, eu sou o{" "}
+          {ui.hero.greeting}{" "}
           <span className="whitespace-nowrap">
             <span className="text-brand-violet">{profile.firstName}</span>{" "}
             <Hand
               role="img"
-              aria-label="Aceno"
+              aria-label={ui.hero.wave}
               strokeWidth={1.5}
               className="hidden size-12 -translate-y-1.5 align-middle text-brand-blue md:inline"
             />
@@ -49,13 +54,13 @@ export function Hero() {
 
         <div className="mt-[30px] flex flex-col gap-3 md:mt-[34px] md:flex-row md:flex-wrap md:gap-3.5">
           <a href={contactCta.href} className="btn-primary min-h-12 text-[15px]">
-            Entre em contato
+            {ui.hero.contact}
             <ArrowRight className="size-[17px]" strokeWidth={1.5} aria-hidden="true" />
           </a>
           {profile.cvUrl && (
             <a href={profile.cvUrl} download className="btn-secondary min-h-12 text-[15px]">
               <Download className="size-[17px]" strokeWidth={1.5} aria-hidden="true" />
-              Baixar CV
+              {ui.hero.downloadCv}
             </a>
           )}
         </div>

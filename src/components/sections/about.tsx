@@ -1,10 +1,14 @@
+"use client"
+
 import Image from "next/image"
-import { sectionHeadings, sobre } from "@/app/constants/sections"
+import { useLanguage } from "@/app/providers/language"
 import { SectionHeader } from "@/components/section-header"
 import { cn } from "@/lib/utils"
 
 export function About() {
-  const heading = sectionHeadings.sobre
+  const { t } = useLanguage()
+  const { sobre, ui } = t
+  const heading = t.sectionHeadings.sobre
 
   return (
     <section id="sobre" className="pb-12 md:pb-32 md:pt-5">
@@ -41,8 +45,8 @@ export function About() {
               </figure>
             ))}
             <div className="mt-6 flex flex-col items-center justify-center gap-3 rounded-[14px] border border-line-strong bg-surface px-2 md:mt-9 md:rounded-2xl">
-              <span className="text-sm font-semibold text-ink-secondary">O que construo</span>
-              <a href="#projetos" className="btn-primary">Ver projetos</a>
+              <span className="text-sm font-semibold text-ink-secondary">{ui.about.whatIBuild}</span>
+              <a href="#projetos" className="btn-primary">{ui.about.seeProjects}</a>
             </div>
           </div>
 

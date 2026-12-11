@@ -1,5 +1,8 @@
 import { IconType } from "react-icons"
 
+/** Idiomas suportados pelo portfólio */
+export type Locale = "pt-BR" | "en"
+
 export interface NavLink {
   href: string
   label: string
@@ -129,4 +132,77 @@ export interface Contact {
   title: [string, string, string]
   text: string
   email: string
+}
+
+/** Textos de interface (botões, rótulos de acessibilidade, estados) de um idioma */
+export interface UiStrings {
+  meta: {
+    title: string
+    description: string
+  }
+  nav: {
+    main: string
+    shortcuts: string
+    openMenu: string
+    closeMenu: string
+    language: string
+  }
+  hero: {
+    contact: string
+    downloadCv: string
+    wave: string
+    greeting: string
+  }
+  services: {
+    tablist: string
+    usedAt: string
+    tools: string
+    toolCount: (total: number) => string
+  }
+  about: {
+    whatIBuild: string
+    seeProjects: string
+  }
+  carousel: {
+    roleDescription: string
+    slideRoleDescription: string
+    slideOf: (current: number, total: number) => string
+    previous: string
+    next: string
+    chooseSlide: string
+  }
+  projects: {
+    carouselLabel: string
+    slideLabel: (index: number, title: string) => string
+    moreSlideLabel: string
+    preview: string
+    openInNewTab: string
+    closePreview: string
+    previewDescription: (title: string) => string
+    repositoryAria: (label: string, title: string) => string
+  }
+  certificates: {
+    carouselLabel: string
+    slideLabel: (index: number, name: string) => string
+    workload: string
+    counter: (index: number, total: number) => string
+    view: string
+  }
+}
+
+/** Todo o conteúdo do portfólio em um idioma. pt-BR e en precisam ter as mesmas chaves. */
+export interface Content {
+  profile: Profile
+  educacao: Education[]
+  experiencias: Experience[]
+  projetos: Projects[]
+  projetosCta: CallToAction
+  navLinks: NavLink[]
+  contactCta: NavLink
+  certificados: Certification[]
+  sectionHeadings: Record<"sobre" | "experiencia" | "projetos" | "certificados" | "servicos", SectionHeading>
+  servicos: ServiceArea[]
+  sobre: About
+  contato: Contact
+  ui: UiStrings
 }
