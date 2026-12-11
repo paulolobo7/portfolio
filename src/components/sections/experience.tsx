@@ -1,5 +1,7 @@
+"use client"
+
 import { GraduationCap } from "lucide-react"
-import { educacao, experiencias, sectionHeadings } from "@/app/constants/sections"
+import { useLanguage } from "@/app/providers/language"
 import { SectionHeader } from "@/components/section-header"
 import { TagList } from "@/components/tag-list"
 import { cn } from "@/lib/utils"
@@ -8,6 +10,9 @@ const dateChip =
   "inline-flex rounded-full bg-tint-blue px-2.5 py-[3px] text-[11px] font-medium text-brand-blue md:px-3 md:py-1 md:text-xs"
 
 export function Experience() {
+  const { t } = useLanguage()
+  const { educacao, experiencias, sectionHeadings } = t
+
   return (
     <section id="experiencia" className="pb-12 md:pb-[110px] md:pt-5">
       <SectionHeader heading={sectionHeadings.experiencia} className="md:mb-[60px]" />

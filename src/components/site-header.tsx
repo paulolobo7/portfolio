@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from "react"
 import { Menu, X } from "lucide-react"
-import { contactCta, navLinks } from "@/app/constants/sections"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import { useLanguage } from "@/app/providers/language"
 import { cn } from "@/lib/utils"
 
 export function SiteHeader() {
+  const { t } = useLanguage()
+  const { navLinks, contactCta, ui } = t
   const [open, setOpen] = useState(false)
 
   // Fecha o menu com Esc
@@ -24,7 +27,7 @@ export function SiteHeader() {
             Paulo<span className="text-brand-violet">Lobo</span>
           </a>
 
-          <nav aria-label="Seções" className="hidden items-center gap-7 lg:flex">
+          <nav aria-label={ui.nav.main} className="hidden items-center gap-7 lg:flex">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -34,26 +37,30 @@ export function SiteHeader() {
                 {link.label}
               </a>
             ))}
+            <LanguageSwitcher />
             <a href={contactCta.href} className="btn-primary px-[22px] py-[11px]">
               {contactCta.label}
             </a>
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            aria-label={open ? "Fechar o menu de seções" : "Abrir o menu de seções"}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface/70 text-ink-secondary lg:hidden"
-          >
-            {open ? <X className="size-5" strokeWidth={1.5} /> : <Menu className="size-5" strokeWidth={1.5} />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <LanguageSwitcher />
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              aria-label={open ? ui.nav.closeMenu : ui.nav.openMenu}
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface/70 text-ink-secondary"
+            >
+              {open ? <X className="size-5" strokeWidth={1.5} /> : <Menu className="size-5" strokeWidth={1.5} />}
+            </button>
+          </div>
         </div>
 
         <nav
           id="menu-mobile"
-          aria-label="Seções"
+          aria-label={ui.nav.main}
           className={cn(
             "border-t border-line/80 px-5 pb-5 pt-3 lg:hidden",
             open ? "block" : "hidden"
@@ -79,7 +86,7 @@ export function SiteHeader() {
       </header>
 
       {/* Atalhos em pílula, só no celular */}
-      <nav aria-label="Atalhos" className="flex gap-2 overflow-x-auto px-5 pt-3.5 md:hidden">
+      <nav aria-label={ui.nav.shortcuts} className="flex gap-2 overflow-x-auto px-5 pt-3.5 md:hidden">
         {navLinks
           .filter((link) => link.mobileShortcut)
           .map((link) => (

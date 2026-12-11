@@ -1,10 +1,14 @@
+"use client"
+
 import { Mail } from "lucide-react"
-import { contato, profile } from "@/app/constants/sections"
+import { useLanguage } from "@/app/providers/language"
 import { socialMedia } from "@/app/constants/social-media"
 
 const isExternal = (href: string) => href.startsWith("http")
 
 export function Contact() {
+  const { t } = useLanguage()
+  const { contato, profile } = t
   const [before, highlight, after] = contato.title
   // O e-mail já é o botão principal; os outros canais viram botões de contorno
   const others = socialMedia.filter((social) => !social.href.startsWith("mailto:"))
