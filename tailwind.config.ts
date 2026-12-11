@@ -31,8 +31,8 @@ const tokens = {
 
 const config: Config = {
   content: [
-    "./index.html",
-    "./src/**/*.{ts,tsx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
@@ -68,8 +68,8 @@ const config: Config = {
         border: "var(--border)",
       },
       fontFamily: {
-        sans: ["Geist Variable", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-        mono: ["Geist Mono Variable", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        sans: ["var(--font-geist)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       backgroundImage: {
         "brand-gradient": "linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)",

@@ -1,16 +1,18 @@
+"use client"
+
 import { ArrowRight, Clock, ExternalLink, X } from "lucide-react"
-import type { Projects } from "@/constants/types"
-import { Button } from "@/components/ui/button"
-import { useLanguage } from "@/hooks/use-language"
+import type { Projects } from "@/app/constants/types"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Iframe } from "@/components/ui/iframe"
 
 // Botão "Dê uma olhada" + modal com o projeto rodando num iframe, sem sair da página
 export function ProjectPreview({ project }: { project: Projects }) {
-  const { ui } = useLanguage().t
-
   if (!project.iframeUrl) {
-    return <Button disabled>{ui.projects.preview}</Button>
+    return (
+      <button type="button" disabled className="btn-primary cursor-not-allowed opacity-45 hover:translate-y-0">
+        Dê uma olhada
+      </button>
+    )
   }
 
   const host = new URL(project.iframeUrl).host
@@ -18,10 +20,10 @@ export function ProjectPreview({ project }: { project: Projects }) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className="min-h-[46px]">
-          {ui.projects.preview}
+        <button type="button" className="btn-primary min-h-[46px]">
+          Dê uma olhada
           <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.5} />
-        </Button>
+        </button>
       </DialogTrigger>
 
       <DialogContent
@@ -41,14 +43,17 @@ export function ProjectPreview({ project }: { project: Projects }) {
           </div>
 
           <div className="flex flex-none items-center gap-2.5">
-            <Button asChild variant="secondary" className="hidden px-5 py-2.5 sm:inline-flex">
-              <a href={project.link ?? project.iframeUrl} target="_blank" rel="noopener noreferrer">
-                {ui.projects.openInNewTab}
-                <ExternalLink aria-hidden="true" className="size-[15px]" strokeWidth={1.5} />
-              </a>
-            </Button>
+            <a
+              href={project.link ?? project.iframeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary hidden px-5 py-2.5 sm:inline-flex"
+            >
+              Abrir em nova aba
+              <ExternalLink aria-hidden="true" className="size-[15px]" strokeWidth={1.5} />
+            </a>
             <DialogClose
-              aria-label={ui.projects.closePreview}
+              aria-label="Fechar a visualização do projeto"
               className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
             >
               <X aria-hidden="true" className="size-[18px]" strokeWidth={1.5} />
@@ -56,7 +61,7 @@ export function ProjectPreview({ project }: { project: Projects }) {
           </div>
         </div>
 
-        <DialogDescription className="sr-only">{ui.projects.previewDescription(project.title)}</DialogDescription>
+        <DialogDescription className="sr-only">Visualização interativa do projeto {project.title}.</DialogDescription>
 
         <div className="min-h-0 flex-1">
           <Iframe title={project.title} iframeUrl={project.iframeUrl} />

@@ -1,11 +1,11 @@
+"use client"
+
 import { useRef, useState, type KeyboardEvent } from "react"
+import { sectionHeadings, servicos } from "@/app/constants/sections"
 import { SectionHeader } from "@/components/section-header"
-import { useLanguage } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
 
 export function Services() {
-  const { t } = useLanguage()
-  const { sectionHeadings, servicos, ui } = t
   const [activeId, setActiveId] = useState(servicos[0].id)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const active = servicos.find((area) => area.id === activeId) ?? servicos[0]
@@ -27,7 +27,7 @@ export function Services() {
 
       <div
         role="tablist"
-        aria-label={ui.services.tablist}
+        aria-label="Frentes de trabalho"
         onKeyDown={onKeyDown}
         className="mb-5 flex flex-wrap gap-2 md:mb-9 md:justify-center md:gap-2.5"
       >
@@ -77,14 +77,14 @@ export function Services() {
           <p className="mb-2 text-sm leading-[23px] text-ink-secondary md:mb-5 md:text-[15px] md:leading-[25px] wide-desktop:max-w-[40ch]">
             {active.description}
           </p>
-          <p className="text-xs leading-[18px] text-ink-muted md:text-[13px] md:leading-5">{ui.services.usedAt}: {active.usedAt}</p>
+          <p className="text-xs leading-[18px] text-ink-muted md:text-[13px] md:leading-5">Onde usei: {active.usedAt}</p>
         </div>
 
         <div className="min-w-0 flex-[999_1_460px]">
           <div className="mb-[18px] flex items-center justify-between gap-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">{ui.services.tools}</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">Ferramentas</span>
             <span className="text-xs text-ink-muted">
-              {ui.services.toolCount(active.tools.length)}
+              {active.tools.length} {active.tools.length === 1 ? "ferramenta" : "ferramentas"}
             </span>
           </div>
 

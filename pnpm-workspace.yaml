@@ -1,5 +1,3 @@
-allowBuilds:
-  msw: false
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
