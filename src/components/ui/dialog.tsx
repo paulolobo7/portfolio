@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
@@ -67,7 +69,11 @@ function DialogContent({
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
-            <Button variant="ghost" size="icon" className="absolute top-2 right-2">
+            <Button
+              variant="ghost"
+              className="absolute top-2 right-2 text-zinc-400 hover:text-zinc-100"
+              size="icon-sm"
+            >
               <XIcon
               />
               <span className="sr-only">Close</span>
@@ -109,7 +115,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="secondary">Close</Button>
+          <Button variant="outline">Close</Button>
         </DialogPrimitive.Close>
       )}
     </div>
