@@ -1,7 +1,6 @@
-"use client"
-
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { useLanguage } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
 
 interface Props {
@@ -15,11 +14,33 @@ interface Props {
 const pad = (n: number) => String(n).padStart(2, "0")
 
 export function Carousel({ label, slideLabels, children }: Props) {
+  const { ui } = useLanguage().t
   const [current, setCurrent] = useState(0)
+  const viewport = useRef<HTMLDivElement>(null)
+  const suppressClick = useRef(false)
   const start = useRef<{ x: number; y: number } | null>(null)
   const total = children.length
 
-  const go = (index: number) => setCurrent((index + total) % total)
+  // Distância entre o início de dois slides (largura do slide + gap).
+  const step = (track: HTMLDivElement) => {
+    const [first, second] = track.children as HTMLCollectionOf<HTMLElement>
+    return second ? second.offsetLeft - first.offsetLeft : track.clientWidth
+  }
+
+  const go = (index: number) => {
+    const track = viewport.current
+    if (!track || total === 0) return
+
+    const next = (index + total) % total
+    track.scrollTo({ left: next * step(track) })
+  }
+
+  const syncCurrent = (track: HTMLDivElement) => {
+    if (track.clientWidth === 0) return
+
+    const nearest = Math.round(track.scrollLeft / step(track))
+    setCurrent(Math.max(0, Math.min(total - 1, nearest)))
+  }
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") {
@@ -31,16 +52,24 @@ export function Carousel({ label, slideLabels, children }: Props) {
     }
   }
 
-  // Arrastar para os lados troca de slide (toque e mouse)
+  // O toque e o trackpad rolam nativamente. O arrasto com mouse também troca de slide.
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    start.current = { x: e.clientX, y: e.clientY }
+    suppressClick.current = false
+    if (e.pointerType === "mouse" && e.button === 0) {
+      start.current = { x: e.clientX, y: e.clientY }
+    }
   }
+
   const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
-    if (!start.current) return
+    if (e.pointerType !== "mouse" || !start.current) return
+
     const dx = e.clientX - start.current.x
     const dy = e.clientY - start.current.y
     start.current = null
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1))
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      suppressClick.current = true
+      go(current + (dx < 0 ? 1 : -1))
+    }
   }
 
   if (total === 0) return null
@@ -48,51 +77,54 @@ export function Carousel({ label, slideLabels, children }: Props) {
   return (
     <div
       role="region"
-      aria-roledescription="carrossel"
+      aria-roledescription={ui.carousel.roleDescription}
       aria-label={label}
       tabIndex={0}
       onKeyDown={onKeyDown}
       className="relative select-none rounded-[20px] outline-offset-8"
     >
       <div
-        className="touch-pan-y overflow-hidden rounded-[20px] shadow-stack"
+        ref={viewport}
+        tabIndex={-1}
+        className="flex gap-4 snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none md:gap-6 scroll-smooth rounded-[20px] shadow-stack motion-reduce:scroll-auto"
+        onScroll={(e) => syncCurrent(e.currentTarget)}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
+        onPointerLeave={() => (start.current = null)}
         onPointerCancel={() => (start.current = null)}
+        onDragStart={(e) => e.preventDefault()}
+        onClickCapture={(e) => {
+          if (e.detail > 0 && suppressClick.current) {
+            e.preventDefault()
+            e.stopPropagation()
+          }
+        }}
       >
-        <div
-          className="flex items-stretch transition-transform duration-[650ms] ease-[cubic-bezier(0.22,0.8,0.2,1)] will-change-transform"
-          style={{ transform: `translate3d(${-100 * current}%, 0, 0)` }}
-        >
-          {children.map((slide, i) => (
-            <div
-              key={i}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} de ${total}`}
-              inert={i !== current}
-              className={cn(
-                "flex min-w-0 flex-[0_0_100%] transition-[visibility]",
-                i === current ? "visible duration-0" : "invisible delay-[650ms] duration-0"
-              )}
-            >
-              {slide}
-            </div>
-          ))}
-        </div>
+        {children.map((slide, i) => (
+          <div
+            key={i}
+            role="group"
+            aria-roledescription={ui.carousel.slideRoleDescription}
+            aria-label={ui.carousel.slideOf(i + 1, total)}
+            inert={i !== current}
+            className="flex min-w-0 flex-[0_0_100%] snap-start"
+          >
+            {slide}
+          </div>
+        ))}
       </div>
 
       <div className="mt-11 flex items-center justify-center gap-[18px] md:mt-4">
         <button
           type="button"
-          aria-label="Anterior"
+          aria-label={ui.carousel.previous}
           onClick={() => go(current - 1)}
-          className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-surface/70 text-ink-secondary transition-[transform,border-color] duration-200 hover:scale-[1.08] hover:border-brand-violet active:scale-95 md:size-[46px]"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-surface/70 text-ink-secondary transition-[transform,border-color] duration-200 hover:scale-[1.08] hover:border-brand-violet hover:text-ink active:scale-95 md:size-[46px]"
         >
           <ChevronLeft aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
         </button>
 
-        <div role="group" aria-label="Escolher slide" className="flex items-center">
+        <div role="group" aria-label={ui.carousel.chooseSlide} className="flex items-center">
           {slideLabels.map((slideLabel, i) => (
             <button
               key={slideLabel}
@@ -106,7 +138,7 @@ export function Carousel({ label, slideLabels, children }: Props) {
                 aria-hidden="true"
                 className={cn(
                   "block h-2 rounded-full transition-[width] duration-300",
-                  i === current ? "w-7 bg-[linear-gradient(90deg,#7c3aed_0%,#2563eb_100%)]" : "w-2 bg-line-strong"
+                  i === current ? "w-7 bg-brand-gradient" : "w-2 bg-line-strong"
                 )}
               />
             </button>
@@ -115,9 +147,9 @@ export function Carousel({ label, slideLabels, children }: Props) {
 
         <button
           type="button"
-          aria-label="Próximo"
+          aria-label={ui.carousel.next}
           onClick={() => go(current + 1)}
-          className="inline-flex size-11 items-center justify-center rounded-full bg-brand-gradient text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.8)] transition-transform duration-200 hover:scale-[1.08] active:scale-95 md:size-[46px]"
+          className="inline-flex size-11 items-center justify-center rounded-full bg-brand-gradient text-white shadow-accent transition-[transform,box-shadow] duration-200 hover:scale-[1.08] active:scale-95 md:size-[46px]"
         >
           <ChevronRight aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
         </button>

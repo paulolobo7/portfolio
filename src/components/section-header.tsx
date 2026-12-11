@@ -1,4 +1,4 @@
-import type { SectionHeading } from "@/app/constants/types"
+import type { SectionHeading } from "@/constants/types"
 import { cn } from "@/lib/utils"
 
 interface Props {

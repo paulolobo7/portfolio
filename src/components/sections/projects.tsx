@@ -1,35 +1,37 @@
-import Image from "next/image"
 import { Plus } from "lucide-react"
 import { FaGithub } from "react-icons/fa"
-import { projetos, projetosCta, sectionHeadings } from "@/app/constants/sections"
 import { Carousel } from "@/components/carousel"
 import { ProjectPreview } from "@/components/project-preview"
 import { SectionHeader } from "@/components/section-header"
 import { TagList } from "@/components/tag-list"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { useLanguage } from "@/hooks/use-language"
+import { cn } from "@/lib/utils"
 
 export function Projects() {
-  const slideLabels = [...projetos.map((p, i) => `Projeto ${i + 1}: ${p.title}`), "Mais projetos"]
+  const { t } = useLanguage()
+  const { projetos, projetosCta, sectionHeadings, ui } = t
+  const slideLabels = [...projetos.map((p, i) => ui.projects.slideLabel(i + 1, p.title)), ui.projects.moreSlideLabel]
 
   return (
     <section id="projetos" className="pb-12 md:pb-[110px] md:pt-5">
       <SectionHeader heading={sectionHeadings.projetos} />
 
-      <Carousel label="Projetos" slideLabels={slideLabels}>
+      <Carousel label={ui.projects.carouselLabel} slideLabels={slideLabels}>
         {[
           ...projetos.map((project) => (
             <article
               key={project.id}
-              className="flex w-full flex-wrap overflow-hidden rounded-[20px] border border-line-strong bg-[linear-gradient(135deg,rgba(37,26,77,0.7)_0%,rgba(20,16,41,0.8)_100%)]"
+              className="flex w-full flex-wrap overflow-hidden rounded-[20px] wide-desktop:grid wide-desktop:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] border border-line-strong bg-[linear-gradient(135deg,rgba(37,26,77,0.7)_0%,rgba(20,16,41,0.8)_100%)]"
             >
               <div className="flex min-w-0 flex-[999_1_520px] items-center bg-[radial-gradient(ellipse_at_center,#443367_0%,#1d1834_65%,#141029_100%)] p-3 sm:p-5 lg:p-7">
                 <div className="w-full overflow-hidden rounded-xl border border-white/15 bg-page shadow-[0_12px_32px_-12px_rgba(0,0,0,0.7)]">
-                  <Image
+                  <img
                     src={project.img ?? "/capa-projeto.webp"}
                     alt={project.img ? (project.imgAlt ?? project.title) : ""}
                     width={1917}
                     height={965}
-                    quality={90}
-                    sizes="(min-width: 1024px) 60vw, 100vw"
+                    loading="lazy"
                     className="block h-auto w-full"
                   />
                 </div>
@@ -55,17 +57,17 @@ export function Projects() {
                   <div className="mt-[26px] flex flex-wrap gap-3">
                     {project.iframeUrl && <ProjectPreview project={project} />}
                     {project.repositories?.map((repo) => (
-                      <a
-                        key={repo.href}
-                        href={repo.href}
-                        aria-label={`Código do ${repo.label.toLowerCase()} de ${project.title} no GitHub`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary min-h-[46px]"
-                      >
-                        <FaGithub aria-hidden="true" className="size-4" />
-                        {repo.label}
-                      </a>
+                      <Button key={repo.href} asChild variant="secondary" className="min-h-[46px]">
+                        <a
+                          href={repo.href}
+                          aria-label={ui.projects.repositoryAria(repo.label, project.title)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <FaGithub aria-hidden="true" className="size-4" />
+                          {repo.label}
+                        </a>
+                      </Button>
                     ))}
                   </div>
                 )}
@@ -77,7 +79,7 @@ export function Projects() {
             href={projetosCta.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full flex-col items-center justify-center gap-3.5 rounded-[20px] border border-dashed border-[#3d3468] bg-[radial-gradient(circle_at_50%_0%,rgba(37,26,77,0.55)_0%,rgba(20,16,41,0.35)_70%)] p-8 text-center text-ink-muted md:p-12"
+            className="flex w-full flex-col items-center justify-center gap-3.5 rounded-[20px] border border-dashed border-line-strong/50 bg-[radial-gradient(circle_at_50%_0%,rgba(37,26,77,0.55)_0%,rgba(20,16,41,0.35)_70%)] p-8 text-center text-ink-muted md:p-12"
           >
             <span className="inline-flex size-[60px] items-center justify-center rounded-full bg-tint-violet text-brand-violet">
               <Plus aria-hidden="true" className="size-[26px]" strokeWidth={1.5} />
@@ -86,7 +88,7 @@ export function Projects() {
               {projetosCta.title}
             </span>
             <span className="max-w-[440px] text-[15px] leading-6">{projetosCta.text}</span>
-            <span className="btn-secondary mt-2 min-h-[46px]">{projetosCta.label}</span>
+            <span className={cn(buttonVariants({ variant: "secondary" }), "mt-2 min-h-[46px]")}>{projetosCta.label}</span>
           </a>,
         ]}
       </Carousel>

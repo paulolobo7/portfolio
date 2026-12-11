@@ -31,11 +31,16 @@ const tokens = {
 
 const config: Config = {
   content: [
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./index.html",
+    "./src/**/*.{ts,tsx}",
   ],
   theme: {
     extend: {
+      screens: {
+        "wide-desktop": {
+          raw: "(min-width: 1280px) and (hover: hover) and (pointer: fine)",
+        },
+      },
       colors: {
         ...tokens,
         background: "var(--background)",
@@ -63,8 +68,8 @@ const config: Config = {
         border: "var(--border)",
       },
       fontFamily: {
-        sans: ["var(--font-geist)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        sans: ["Geist Variable", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        mono: ["Geist Mono Variable", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       backgroundImage: {
         "brand-gradient": "linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)",

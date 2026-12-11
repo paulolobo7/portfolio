@@ -1,7 +1,11 @@
 import { IconType } from "react-icons"
 
+/** Idiomas suportados pelo portfólio */
+export type Locale = "pt-BR" | "en"
+
 export interface NavLink {
-  href: string
+  /** Rota do React Router (ex.: "/projetos") */
+  to: string
   label: string
   /** Aparece também na fileira de atalhos do celular */
   mobileShortcut?: boolean
@@ -18,13 +22,6 @@ export interface Profile {
   location: string
   /** Link do currículo. Sem ele, o botão "Baixar CV" não aparece. */
   cvUrl?: string
-}
-
-export interface Stat {
-  value: string
-  label: string
-  /** Usa o azul em vez do violeta (no máximo uma por linha) */
-  highlight?: boolean
 }
 
 export interface Education {
@@ -136,4 +133,92 @@ export interface Contact {
   title: [string, string, string]
   text: string
   email: string
+}
+
+/** Textos de interface (botões, rótulos de acessibilidade, estados) de um idioma */
+export interface UiStrings {
+  meta: {
+    title: string
+    description: string
+  }
+  nav: {
+    main: string
+    shortcuts: string
+    openMenu: string
+    closeMenu: string
+    language: string
+  }
+  hero: {
+    contact: string
+    downloadCv: string
+    wave: string
+    greeting: string
+  }
+  services: {
+    tablist: string
+    usedAt: string
+    tools: string
+    toolCount: (total: number) => string
+  }
+  about: {
+    whatIBuild: string
+    seeProjects: string
+  }
+  carousel: {
+    roleDescription: string
+    slideRoleDescription: string
+    slideOf: (current: number, total: number) => string
+    previous: string
+    next: string
+    chooseSlide: string
+  }
+  projects: {
+    carouselLabel: string
+    slideLabel: (index: number, title: string) => string
+    moreSlideLabel: string
+    preview: string
+    openInNewTab: string
+    closePreview: string
+    previewDescription: (title: string) => string
+    repositoryAria: (label: string, title: string) => string
+  }
+  github: {
+    heading: SectionHeading
+    loading: string
+    error: string
+    retry: string
+    empty: string
+    updatedAt: (date: string) => string
+    stars: (total: number) => string
+    noDescription: string
+    viewAll: string
+  }
+  certificates: {
+    carouselLabel: string
+    slideLabel: (index: number, name: string) => string
+    workload: string
+    counter: (index: number, total: number) => string
+    view: string
+  }
+  notFound: {
+    heading: SectionHeading
+    back: string
+  }
+}
+
+/** Todo o conteúdo do portfólio em um idioma. pt-BR e en precisam ter as mesmas chaves. */
+export interface Content {
+  profile: Profile
+  educacao: Education[]
+  experiencias: Experience[]
+  projetos: Projects[]
+  projetosCta: CallToAction
+  navLinks: NavLink[]
+  contactCta: NavLink
+  certificados: Certification[]
+  sectionHeadings: Record<"sobre" | "experiencia" | "projetos" | "certificados" | "servicos", SectionHeading>
+  servicos: ServiceArea[]
+  sobre: About
+  contato: Contact
+  ui: UiStrings
 }

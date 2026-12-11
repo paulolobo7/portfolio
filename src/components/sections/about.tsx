@@ -1,10 +1,13 @@
-import Image from "next/image"
-import { sectionHeadings, sobre } from "@/app/constants/sections"
+import { Link } from "react-router-dom"
 import { SectionHeader } from "@/components/section-header"
+import { Button } from "@/components/ui/button"
+import { useLanguage } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
 
 export function About() {
-  const heading = sectionHeadings.sobre
+  const { t } = useLanguage()
+  const { sobre, ui } = t
+  const heading = t.sectionHeadings.sobre
 
   return (
     <section id="sobre" className="pb-12 md:pb-32 md:pt-5">
@@ -22,12 +25,12 @@ export function About() {
                   i % 2 === 1 && "mt-6 md:mt-9"
                 )}
               >
-                <Image
+                <img
                   src={photo.src}
                   alt={photo.alt}
                   width={480}
-                  quality={90}
                   height={460}
+                  loading="lazy"
                   className="h-[150px] w-full object-cover object-top md:h-[230px]"
                 />
                 <figcaption
@@ -41,8 +44,10 @@ export function About() {
               </figure>
             ))}
             <div className="mt-6 flex flex-col items-center justify-center gap-3 rounded-[14px] border border-line-strong bg-surface px-2 md:mt-9 md:rounded-2xl">
-              <span className="text-sm font-semibold text-ink-secondary">O que construo</span>
-              <a href="#projetos" className="btn-primary">Ver projetos</a>
+              <span className="text-sm font-semibold text-ink-secondary">{ui.about.whatIBuild}</span>
+              <Button asChild>
+                <Link to="/projetos">{ui.about.seeProjects}</Link>
+              </Button>
             </div>
           </div>
 

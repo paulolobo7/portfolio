@@ -1,6 +1,7 @@
-import Image from "next/image"
+import { Link } from "react-router-dom"
 import { ArrowRight, Download, Hand } from "lucide-react"
-import { contactCta, profile, stats } from "@/app/constants/sections"
+import { Button } from "@/components/ui/button"
+import { useLanguage } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
 
 // Esferas que orbitam a foto. As classes ficam literais para o Tailwind encontrá-las.
@@ -20,6 +21,9 @@ const orbs = [
 ]
 
 export function Hero() {
+  const { t } = useLanguage()
+  const { profile, contactCta, ui } = t
+
   return (
     <section
       id="inicio"
@@ -27,13 +31,16 @@ export function Hero() {
     >
       <div className="min-w-0 md:flex-[999_1_520px]">
         <h1 className="text-[38px] font-bold leading-[44px] tracking-[-0.03em] md:text-6xl md:leading-[64px]">
-          Olá, eu sou o <span className="text-brand-violet">{profile.firstName}</span>{" "}
-          <Hand
-            role="img"
-            aria-label="Aceno"
-            strokeWidth={1.5}
-            className="hidden size-12 -translate-y-1.5 align-middle text-brand-blue md:inline"
-          />
+          {ui.hero.greeting}{" "}
+          <span className="whitespace-nowrap">
+            <span className="text-brand-violet">{profile.firstName}</span>{" "}
+            <Hand
+              role="img"
+              aria-label={ui.hero.wave}
+              strokeWidth={1.5}
+              className="hidden size-12 -translate-y-1.5 align-middle text-brand-blue md:inline"
+            />
+          </span>
         </h1>
 
         <p className="mt-3.5 text-[15px] font-semibold leading-6 text-brand-blue md:mt-[18px] md:text-[17px]">
@@ -45,33 +52,21 @@ export function Hero() {
         </p>
 
         <div className="mt-[30px] flex flex-col gap-3 md:mt-[34px] md:flex-row md:flex-wrap md:gap-3.5">
-          <a href={contactCta.href} className="btn-primary min-h-12 text-[15px]">
-            Entre em contato
-            <ArrowRight className="size-[17px]" strokeWidth={1.5} aria-hidden="true" />
-          </a>
+          <Button asChild size="lg">
+            <Link to={contactCta.to}>
+              {ui.hero.contact}
+              <ArrowRight className="size-[17px]" strokeWidth={1.5} aria-hidden="true" />
+            </Link>
+          </Button>
           {profile.cvUrl && (
-            <a href={profile.cvUrl} download className="btn-secondary min-h-12 text-[15px]">
-              <Download className="size-[17px]" strokeWidth={1.5} aria-hidden="true" />
-              Baixar CV
-            </a>
+            <Button asChild variant="secondary" size="lg">
+              <a href={profile.cvUrl} download>
+                <Download className="size-[17px]" strokeWidth={1.5} aria-hidden="true" />
+                {ui.hero.downloadCv}
+              </a>
+            </Button>
           )}
         </div>
-
-        <dl className="mt-10 flex justify-between gap-3 border-y border-line px-2 py-[22px] md:mt-12 md:justify-start md:gap-11 md:border-0 md:p-0">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex min-w-0 flex-1 flex-col gap-1 md:flex-none">
-              <dt className="order-2 text-[11px] leading-4 text-ink-muted md:text-xs">{stat.label}</dt>
-              <dd
-                className={cn(
-                  "order-1 text-[26px] font-bold leading-[30px] tracking-[-0.02em] md:text-[30px] md:leading-[34px]",
-                  stat.highlight ? "text-brand-blue" : "text-brand-violet"
-                )}
-              >
-                {stat.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
       <div className="flex min-w-0 justify-center md:flex-[1_1_440px]">
@@ -92,14 +87,13 @@ export function Hero() {
           <div className="animate-float">
             <div className="size-[230px] animate-morph bg-brand-gradient-soft p-[5px] shadow-[0_28px_80px_-24px_rgba(124,58,237,0.85)] transition-[transform,box-shadow] duration-500 group-hover:scale-[1.03] group-hover:shadow-[0_32px_90px_-20px_rgba(167,139,250,1)] md:size-[380px] md:p-1.5">
               <div className="relative size-full animate-morph overflow-hidden bg-page">
-                <Image
+                <img
                   src={profile.photo}
                   alt={profile.photoAlt}
-                  fill
-                  priority
-                  quality={90}
-                  sizes="(min-width: 768px) 380px, 230px"
-                  className="object-cover"
+                  width={380}
+                  height={380}
+                  fetchPriority="high"
+                  className="absolute inset-0 size-full object-cover"
                 />
               </div>
             </div>
