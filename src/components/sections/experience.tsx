@@ -1,13 +1,17 @@
 import { GraduationCap } from "lucide-react"
-import { educacao, experiencias, sectionHeadings } from "@/app/constants/sections"
 import { SectionHeader } from "@/components/section-header"
 import { TagList } from "@/components/tag-list"
+import { Card, CardDescription, CardTitle } from "@/components/ui/card"
+import { useLanguage } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
 
 const dateChip =
   "inline-flex rounded-full bg-tint-blue px-2.5 py-[3px] text-[11px] font-medium text-brand-blue md:px-3 md:py-1 md:text-xs"
 
 export function Experience() {
+  const { t } = useLanguage()
+  const { educacao, experiencias, sectionHeadings } = t
+
   return (
     <section id="experiencia" className="pb-12 md:pb-[110px] md:pt-5">
       <SectionHeader heading={sectionHeadings.experiencia} className="md:mb-[60px]" />
@@ -21,14 +25,7 @@ export function Experience() {
         <ol className="flex flex-col gap-4 md:gap-[26px]">
           {experiencias.map((exp, i) => (
             <li key={exp.id}>
-              <article
-                className={cn(
-                  "card-hover relative rounded-2xl border border-line p-5 shadow-card md:p-7",
-                  i % 2 === 0
-                    ? "bg-[linear-gradient(180deg,rgba(37,26,77,0.55)_0%,rgba(20,16,41,0.72)_100%)]"
-                    : "bg-[linear-gradient(180deg,rgba(21,41,77,0.5)_0%,rgba(20,16,41,0.72)_100%)]"
-                )}
-              >
+              <Card variant={i % 2 === 0 ? "violet" : "blue"} padding="lg" interactive>
                 <span
                   aria-hidden="true"
                   className={cn(
@@ -49,7 +46,7 @@ export function Experience() {
                   {exp.description}
                 </p>
                 <TagList items={exp.skills} className="mt-3.5 md:mt-[18px]" />
-              </article>
+              </Card>
             </li>
           ))}
         </ol>
@@ -57,7 +54,7 @@ export function Experience() {
         <ol className="mt-4 grid gap-4 md:mt-[26px] md:grid-cols-2 md:gap-[18px]">
           {educacao.map((edu, i) => (
             <li key={edu.id}>
-              <article className="card-hover relative h-full rounded-2xl border border-line bg-surface/60 p-5 md:p-6">
+              <Card interactive className="h-full shadow-none">
                 {i === 0 && (
                   <span
                     aria-hidden="true"
@@ -75,12 +72,12 @@ export function Experience() {
                   </span>
                   <span className={dateChip}>{edu.date}</span>
                 </div>
-                <h3 className="mb-1 text-base font-semibold leading-[22px] md:text-[17px] md:leading-6">{edu.curso}</h3>
+                <CardTitle className="mb-1">{edu.curso}</CardTitle>
                 <p className="mb-2.5 text-[13px] font-medium leading-5 text-brand-violet md:mb-2 md:text-sm md:leading-[21px]">
                   {edu.institution}
                 </p>
-                <p className="text-[13px] leading-[21px] text-ink-muted md:text-sm md:leading-[22px]">{edu.description}</p>
-              </article>
+                <CardDescription>{edu.description}</CardDescription>
+              </Card>
             </li>
           ))}
         </ol>

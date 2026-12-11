@@ -1,7 +1,6 @@
-"use client"
-
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { useLanguage } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
 
 interface Props {
@@ -15,6 +14,7 @@ interface Props {
 const pad = (n: number) => String(n).padStart(2, "0")
 
 export function Carousel({ label, slideLabels, children }: Props) {
+  const { ui } = useLanguage().t
   const [current, setCurrent] = useState(0)
   const viewport = useRef<HTMLDivElement>(null)
   const suppressClick = useRef(false)
@@ -77,7 +77,7 @@ export function Carousel({ label, slideLabels, children }: Props) {
   return (
     <div
       role="region"
-      aria-roledescription="carrossel"
+      aria-roledescription={ui.carousel.roleDescription}
       aria-label={label}
       tabIndex={0}
       onKeyDown={onKeyDown}
@@ -104,8 +104,8 @@ export function Carousel({ label, slideLabels, children }: Props) {
           <div
             key={i}
             role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} de ${total}`}
+            aria-roledescription={ui.carousel.slideRoleDescription}
+            aria-label={ui.carousel.slideOf(i + 1, total)}
             inert={i !== current}
             className="flex min-w-0 flex-[0_0_100%] snap-start"
           >
@@ -117,14 +117,14 @@ export function Carousel({ label, slideLabels, children }: Props) {
       <div className="mt-11 flex items-center justify-center gap-[18px] md:mt-4">
         <button
           type="button"
-          aria-label="Anterior"
+          aria-label={ui.carousel.previous}
           onClick={() => go(current - 1)}
           className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-surface/70 text-ink-secondary transition-[transform,border-color] duration-200 hover:scale-[1.08] hover:border-brand-violet hover:text-ink active:scale-95 md:size-[46px]"
         >
           <ChevronLeft aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
         </button>
 
-        <div role="group" aria-label="Escolher slide" className="flex items-center">
+        <div role="group" aria-label={ui.carousel.chooseSlide} className="flex items-center">
           {slideLabels.map((slideLabel, i) => (
             <button
               key={slideLabel}
@@ -147,7 +147,7 @@ export function Carousel({ label, slideLabels, children }: Props) {
 
         <button
           type="button"
-          aria-label="Próximo"
+          aria-label={ui.carousel.next}
           onClick={() => go(current + 1)}
           className="inline-flex size-11 items-center justify-center rounded-full bg-brand-gradient text-white shadow-accent transition-[transform,box-shadow] duration-200 hover:scale-[1.08] active:scale-95 md:size-[46px]"
         >

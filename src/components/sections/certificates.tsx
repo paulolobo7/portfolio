@@ -1,11 +1,13 @@
 import { Award, ExternalLink } from "lucide-react"
-import { certificados, sectionHeadings } from "@/app/constants/sections"
 import { Carousel } from "@/components/carousel"
 import { SectionHeader } from "@/components/section-header"
 import { TagList } from "@/components/tag-list"
+import { useLanguage } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
 
 export function Certificates() {
+  const { t } = useLanguage()
+  const { certificados, sectionHeadings, ui } = t
   const total = certificados.length
 
   return (
@@ -13,8 +15,8 @@ export function Certificates() {
       <SectionHeader heading={sectionHeadings.certificados} />
 
       <Carousel
-        label="Certificados de cursos complementares"
-        slideLabels={certificados.map((cert, i) => `Certificado ${i + 1}: ${cert.name}`)}
+        label={ui.certificates.carouselLabel}
+        slideLabels={certificados.map((cert, i) => ui.certificates.slideLabel(i + 1, cert.name))}
       >
         {certificados.map((cert, i) => {
           // Alterna violeta e azul de um slide para o outro
@@ -41,7 +43,7 @@ export function Certificates() {
                   >
                     <Award aria-hidden="true" className="size-6" strokeWidth={1.5} />
                   </span>
-                  <p className="text-xs font-semibold uppercase leading-4 tracking-[0.1em] text-ink-muted">Carga horária</p>
+                  <p className="text-xs font-semibold uppercase leading-4 tracking-[0.1em] text-ink-muted">{ui.certificates.workload}</p>
                   <p
                     className={cn(
                       "mt-1.5 text-[56px] font-bold leading-[60px] tracking-[-0.04em] md:text-[76px] md:leading-[80px]",
@@ -60,7 +62,7 @@ export function Certificates() {
                     blue ? "text-brand-blue" : "text-brand-violet"
                   )}
                 >
-                  Certificado {i + 1} de {total}
+                  {ui.certificates.counter(i + 1, total)}
                 </span>
                 <h3 className="mb-2 text-2xl font-bold leading-[30px] tracking-[-0.02em] md:text-[30px] md:leading-9">
                   {cert.name}
@@ -81,7 +83,7 @@ export function Certificates() {
                     rel="noopener noreferrer"
                     className="mt-6 inline-flex items-center gap-2 self-start text-sm font-medium text-brand-violet underline-offset-4 hover:underline"
                   >
-                    Ver certificado
+                    {ui.certificates.view}
                     <ExternalLink aria-hidden="true" className="size-4" strokeWidth={1.5} />
                   </a>
                 )}

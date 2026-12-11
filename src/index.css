@@ -1,3 +1,6 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -106,24 +109,6 @@
   /* Tag de skill */
   .tag {
     @apply rounded-full border border-line px-3 py-[5px] text-xs font-medium leading-4 text-ink-secondary;
-  }
-
-  /* Botões em pílula */
-  .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold no-underline transition-[transform,box-shadow,border-color,color] duration-200;
-  }
-
-  .btn-primary {
-    @apply btn bg-brand-gradient text-white shadow-accent hover:-translate-y-0.5;
-  }
-
-  .btn-secondary {
-    @apply btn border border-line-strong text-brand-violet hover:border-brand-violet hover:text-ink;
-  }
-
-  /* Card translúcido que reage ao ponteiro */
-  .card-hover {
-    @apply transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-[3px] hover:border-line-strong;
   }
 }
 

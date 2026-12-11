@@ -1,6 +1,7 @@
-import Image from "next/image"
+import { Link } from "react-router-dom"
 import { ArrowRight, Download, Hand } from "lucide-react"
-import { contactCta, profile } from "@/app/constants/sections"
+import { Button } from "@/components/ui/button"
+import { useLanguage } from "@/hooks/use-language"
 import { cn } from "@/lib/utils"
 
 // Esferas que orbitam a foto. As classes ficam literais para o Tailwind encontrá-las.
@@ -20,6 +21,9 @@ const orbs = [
 ]
 
 export function Hero() {
+  const { t } = useLanguage()
+  const { profile, contactCta, ui } = t
+
   return (
     <section
       id="inicio"
@@ -27,12 +31,12 @@ export function Hero() {
     >
       <div className="min-w-0 md:flex-[999_1_520px]">
         <h1 className="text-[38px] font-bold leading-[44px] tracking-[-0.03em] md:text-6xl md:leading-[64px]">
-          Olá, eu sou o{" "}
+          {ui.hero.greeting}{" "}
           <span className="whitespace-nowrap">
             <span className="text-brand-violet">{profile.firstName}</span>{" "}
             <Hand
               role="img"
-              aria-label="Aceno"
+              aria-label={ui.hero.wave}
               strokeWidth={1.5}
               className="hidden size-12 -translate-y-1.5 align-middle text-brand-blue md:inline"
             />
@@ -48,15 +52,19 @@ export function Hero() {
         </p>
 
         <div className="mt-[30px] flex flex-col gap-3 md:mt-[34px] md:flex-row md:flex-wrap md:gap-3.5">
-          <a href={contactCta.href} className="btn-primary min-h-12 text-[15px]">
-            Entre em contato
-            <ArrowRight className="size-[17px]" strokeWidth={1.5} aria-hidden="true" />
-          </a>
+          <Button asChild size="lg">
+            <Link to={contactCta.to}>
+              {ui.hero.contact}
+              <ArrowRight className="size-[17px]" strokeWidth={1.5} aria-hidden="true" />
+            </Link>
+          </Button>
           {profile.cvUrl && (
-            <a href={profile.cvUrl} download className="btn-secondary min-h-12 text-[15px]">
-              <Download className="size-[17px]" strokeWidth={1.5} aria-hidden="true" />
-              Baixar CV
-            </a>
+            <Button asChild variant="secondary" size="lg">
+              <a href={profile.cvUrl} download>
+                <Download className="size-[17px]" strokeWidth={1.5} aria-hidden="true" />
+                {ui.hero.downloadCv}
+              </a>
+            </Button>
           )}
         </div>
       </div>
@@ -79,14 +87,13 @@ export function Hero() {
           <div className="animate-float">
             <div className="size-[230px] animate-morph bg-brand-gradient-soft p-[5px] shadow-[0_28px_80px_-24px_rgba(124,58,237,0.85)] transition-[transform,box-shadow] duration-500 group-hover:scale-[1.03] group-hover:shadow-[0_32px_90px_-20px_rgba(167,139,250,1)] md:size-[380px] md:p-1.5">
               <div className="relative size-full animate-morph overflow-hidden bg-page">
-                <Image
+                <img
                   src={profile.photo}
                   alt={profile.photoAlt}
-                  fill
-                  priority
-                  quality={90}
-                  sizes="(min-width: 768px) 380px, 230px"
-                  className="object-cover"
+                  width={380}
+                  height={380}
+                  fetchPriority="high"
+                  className="absolute inset-0 size-full object-cover"
                 />
               </div>
             </div>
