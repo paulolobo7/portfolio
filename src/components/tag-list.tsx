@@ -1,4 +1,4 @@
-import { toolSkills } from "@/app/constants/sections"
+import { toolSkills } from "@/app/constants/content"
 import { cn } from "@/lib/utils"
 
 interface Props {

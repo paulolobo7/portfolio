@@ -1,20 +1,24 @@
+"use client"
+
 import Image from "next/image"
 import { Plus } from "lucide-react"
 import { FaGithub } from "react-icons/fa"
-import { projetos, projetosCta, sectionHeadings } from "@/app/constants/sections"
+import { useLanguage } from "@/app/providers/language"
 import { Carousel } from "@/components/carousel"
 import { ProjectPreview } from "@/components/project-preview"
 import { SectionHeader } from "@/components/section-header"
 import { TagList } from "@/components/tag-list"
 
 export function Projects() {
-  const slideLabels = [...projetos.map((p, i) => `Projeto ${i + 1}: ${p.title}`), "Mais projetos"]
+  const { t } = useLanguage()
+  const { projetos, projetosCta, sectionHeadings, ui } = t
+  const slideLabels = [...projetos.map((p, i) => ui.projects.slideLabel(i + 1, p.title)), ui.projects.moreSlideLabel]
 
   return (
     <section id="projetos" className="pb-12 md:pb-[110px] md:pt-5">
       <SectionHeader heading={sectionHeadings.projetos} />
 
-      <Carousel label="Projetos" slideLabels={slideLabels}>
+      <Carousel label={ui.projects.carouselLabel} slideLabels={slideLabels}>
         {[
           ...projetos.map((project) => (
             <article
@@ -58,7 +62,7 @@ export function Projects() {
                       <a
                         key={repo.href}
                         href={repo.href}
-                        aria-label={`Código do ${repo.label.toLowerCase()} de ${project.title} no GitHub`}
+                        aria-label={ui.projects.repositoryAria(repo.label, project.title)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-secondary min-h-[46px]"
