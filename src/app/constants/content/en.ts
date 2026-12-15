@@ -1,4 +1,5 @@
 import type { Certification, Content, Experience } from "../types"
+import { courseraCertificates } from "./coursera"
 import { assets, email, githubProfileUrl, routinesLinks, tools } from "./shared"
 
 import { LuCode, LuServer, LuSmartphone, LuLayers, LuCodeXml, LuMonitor } from "react-icons/lu"
@@ -40,6 +41,7 @@ const experiencias: Experience[] = [
 ]
 
 const certificados: Certification[] = [
+    ...courseraCertificates,
     {
         id: 1,
         name: "Incode Tech School",
@@ -74,9 +76,6 @@ const certificados: Certification[] = [
         topics: ["SECTI", "FAPEMA", "Inova Maranhão"],
     },
 ]
-
-// Total certificate hours shown in the section title
-const totalHours = certificados.reduce((sum, cert) => sum + (parseInt(cert.hours ?? "", 10) || 0), 0)
 
 export const en: Content = {
     profile: {
@@ -182,8 +181,8 @@ export const en: Content = {
         },
         certificados: {
             eyebrow: "Certificates",
-            title: `${totalHours} hours`,
-            highlight: "of training",
+            title: String(certificados.length),
+            highlight: "certificates",
             subtitle: "What I studied outside college, with a certificate.",
         },
         servicos: {

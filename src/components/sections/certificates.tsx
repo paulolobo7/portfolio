@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { Award, ExternalLink } from "lucide-react"
 import { useLanguage } from "@/app/providers/language"
 import { Carousel } from "@/components/carousel"
@@ -36,25 +37,35 @@ export function Certificates() {
                     : "bg-[radial-gradient(circle_at_30%_20%,rgba(37,26,77,0.75)_0%,#0a0813_85%)]"
                 )}
               >
-                <div className="w-full rounded-2xl border border-brand-violet/45 bg-page/45 px-6 py-6 text-center md:py-[34px]">
-                  <span
-                    className={cn(
-                      "mb-4 inline-flex size-[52px] items-center justify-center rounded-full bg-tint-violet",
-                      blue ? "text-brand-blue" : "text-brand-violet"
-                    )}
-                  >
-                    <Award aria-hidden="true" className="size-6" strokeWidth={1.5} />
-                  </span>
-                  <p className="text-xs font-semibold uppercase leading-4 tracking-[0.1em] text-ink-muted">{ui.certificates.workload}</p>
-                  <p
-                    className={cn(
-                      "mt-1.5 text-[56px] font-bold leading-[60px] tracking-[-0.04em] md:text-[76px] md:leading-[80px]",
-                      blue ? "text-brand-blue" : "text-brand-violet"
-                    )}
-                  >
-                    {cert.hours ?? "—"}
-                  </p>
-                </div>
+                {cert.img && !cert.hours ? (
+                  <Image
+                    src={cert.img}
+                    alt=""
+                    width={800}
+                    height={620}
+                    className="h-auto w-full rounded-lg"
+                  />
+                ) : (
+                  <div className="w-full rounded-2xl border border-brand-violet/45 bg-page/45 px-6 py-6 text-center md:py-[34px]">
+                    <span
+                      className={cn(
+                        "mb-4 inline-flex size-[52px] items-center justify-center rounded-full bg-tint-violet",
+                        blue ? "text-brand-blue" : "text-brand-violet"
+                      )}
+                    >
+                      <Award aria-hidden="true" className="size-6" strokeWidth={1.5} />
+                    </span>
+                    <p className="text-xs font-semibold uppercase leading-4 tracking-[0.1em] text-ink-muted">{ui.certificates.workload}</p>
+                    <p
+                      className={cn(
+                        "mt-1.5 text-[56px] font-bold leading-[60px] tracking-[-0.04em] md:text-[76px] md:leading-[80px]",
+                        blue ? "text-brand-blue" : "text-brand-violet"
+                      )}
+                    >
+                      {cert.hours ?? "—"}
+                    </p>
+                  </div>
+                )}
               </div>
 
               <div className="flex min-w-0 flex-[1_1_380px] flex-col justify-center p-6 md:p-10">
